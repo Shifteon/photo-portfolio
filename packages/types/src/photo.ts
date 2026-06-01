@@ -1,14 +1,5 @@
 import { z } from "zod";
 
-// export interface Photo {
-//   id: number;
-//   title: string;
-//   storagePath: string | null;
-//   width: number | null;
-//   height: number | null;
-//   aspectRatio: number | null;
-// }
-
 export const PhotoDbSchema = z.object({
   id: z.number(),
   title: z.string(),
@@ -42,9 +33,20 @@ export const PhotoTransformer = PhotoDbSchema.transform((photo) => ({
   order: photo.photo_order,
 }));
 
+const allowedFileTypes = ['image/jpg', 'image/jpeg'];
+const PhotoFileSchema = z.instanceof(File).refine((val) => val.size > 0 && allowedFileTypes.includes(val.type), {
+  message: "File must not be empty and must be a jpg or a jpeg"
+});
+
 export const PhotoFormSchema = z.object({
   title: z.string(),
-  file: z.instanceof(File),
+  file: PhotoFileSchema,
+});
+
+export const PhotoUpdateFormSchema = z.object({
+  id: z.number(),
+  title: z.string(),
+  file: PhotoFileSchema.optional(),
 });
 
 export const PhotoDbInsertSchema = z.object({
@@ -56,6 +58,12 @@ export const PhotoDbInsertSchema = z.object({
   aspectRatio: z.number(),
 });
 
+export const PhotoDbUpdateSchema = PhotoDbInsertSchema.partial().extend({
+  id: z.number(),
+});
+
 export type Photo = z.infer<typeof PhotoSchema>;
 export type PhotoForm = z.infer<typeof PhotoFormSchema>;
+export type PhotoUpdateForm = z.infer<typeof PhotoUpdateFormSchema>;
 export type PhotoDbInsert = z.infer<typeof PhotoDbInsertSchema>;
+export type PhotoDbUpdate = z.infer<typeof PhotoDbUpdateSchema>;

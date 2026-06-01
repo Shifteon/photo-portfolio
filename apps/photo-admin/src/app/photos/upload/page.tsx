@@ -1,8 +1,7 @@
-'use client';
+import UploadForm from "../components/UploadForm";
 
-import UploadForm from "./UploadForm";
+export default async function UploadPage() {
 
-export default function UploadPage() {
   return (
     <div className="flex flex-col gap-4 justify-center items-center">
       <UploadForm />
