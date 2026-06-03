@@ -13,7 +13,7 @@ export default async function UploadPage({
   const photo = PhotoSchema.parse(photoJson); // TODO: use safe parse?
 
   return (
-    <div className="flex flex-col gap-4 justify-center items-center">
+    <div>
       <UploadForm photo={photo} />
     </div>
   );

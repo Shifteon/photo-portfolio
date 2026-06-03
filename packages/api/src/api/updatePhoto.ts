@@ -1,7 +1,7 @@
-import { PhotoDbUpdate } from "@portfolio/types";
+import { Photo, PhotoDbUpdate, PhotoSchema, PhotoTransformer } from "@portfolio/types";
 import { getSupabaseClient } from "../utils/getSupabaseClient";
 
-export default async function updatePhoto(photo: PhotoDbUpdate): Promise<boolean> {
+export default async function updatePhoto(photo: PhotoDbUpdate): Promise<{ success: true; data: Photo } | { success: false; }> {
   try {
     const supabase = getSupabaseClient();
 
@@ -14,16 +14,23 @@ export default async function updatePhoto(photo: PhotoDbUpdate): Promise<boolean
       aspect_ratio: photo.aspectRatio ?? undefined,
     }
 
-    const { error } = await supabase.from('photos').update(updatePayload).eq('id', photo.id);
+    const { data, error } = await supabase.from('photos').update(updatePayload).eq('id', photo.id).select().single();
 
     if (error) {
       console.error(error);
-      return false;
+      return { success: false, };
     }
 
-    return true;
+    const photoData = PhotoTransformer.safeParse(data);
+
+    if (!photoData.success) {
+      console.error(photoData.error);
+      return { success: false, };
+    }
+
+    return {success: true, data: photoData.data};
   } catch (error) {
     console.error(error);
-    return false;
+    return { success: false, };
   }
 }

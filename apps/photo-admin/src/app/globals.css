@@ -6,6 +6,7 @@
 :root {
   --background: var(--color-surface);
   --foreground: var(--color-on-surface);
+  --a-tag-color: var(--color-primary);
 }
 
 html,
@@ -20,8 +21,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  text-decoration: none;
+.link {
+  color: var(--a-tag-color);
+}
+
+.link:hover {
+  color: color-mix(in srgb, var(--a-tag-color), white 20%);
 }
 
 @media (prefers-color-scheme: dark) {

@@ -13,9 +13,10 @@ export interface InputFieldProps {
   description?: string;
   error?: string;
   required?: boolean;
+  disabled?: boolean;
 }
 
-export default function InputField({ label, name, type, value, defaultValue, description, error, required }: InputFieldProps) {
+export default function InputField({ label, name, type, value, defaultValue, description, error, required, disabled }: InputFieldProps) {
   if (type === 'hidden') {
     return (
       <Field.Root>
@@ -31,7 +32,7 @@ export default function InputField({ label, name, type, value, defaultValue, des
   }
 
   return (
-    <Field.Root className="flex flex-col gap-1 w-full relative">
+    <Field.Root className="flex flex-col gap-1 w-full data-[disabled]:opacity-50" disabled={disabled}>
       {label && <Field.Label className="text-sm font-medium text-surface-on-variant mb-1 ml-1">{label}</Field.Label>}
       <Field.Control
         type={type}

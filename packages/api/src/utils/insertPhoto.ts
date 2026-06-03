@@ -1,7 +1,7 @@
-import { PhotoDbInsertSchema, PhotoDbInsert } from "@portfolio/types";
+import { PhotoDbInsertSchema, PhotoDbInsert, Photo, PhotoTransformer } from "@portfolio/types";
 import { getSupabaseClient } from "./getSupabaseClient";
 
-export const insertPhoto = async (photo: PhotoDbInsert): Promise<{ photoData: PhotoDbInsert | null, error: any }> => {
+export const insertPhoto = async (photo: PhotoDbInsert): Promise<{ success: true; data: Photo; } | { success: false }> => {
   try {
 
     const supabase = getSupabaseClient();
@@ -13,13 +13,25 @@ export const insertPhoto = async (photo: PhotoDbInsert): Promise<{ photoData: Ph
       width: photo.width,
       height: photo.height,
       aspect_ratio: photo.aspectRatio
-    });
+    })
+      .select()
+      .single();
 
-    const photoData = data ? PhotoDbInsertSchema.parse(data) : null;
+    if (error) {
+      console.error(error);
+      return { success: false };
+    }
 
-    return { photoData, error };
+    const photoData = PhotoTransformer.safeParse(data);
+
+    if (!photoData.success) {
+      console.error(photoData.error);
+      return { success: false };
+    }
+
+    return { success: true, data: photoData.data };
   } catch (error) {
     console.error(error);
-    return { photoData: null, error };
+    return { success: false };
   }
 }

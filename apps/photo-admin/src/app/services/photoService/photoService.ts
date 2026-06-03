@@ -3,7 +3,7 @@ import { PhotoForm } from "@portfolio/types";
 import { resizeImage, getPhotoDimensions } from "./imageUtils";
 
 const PHOTO_WIDTH = 3840; // 4k
-const THUMBNAIL_WIDTH = 800;
+export const THUMBNAIL_WIDTH = 800;
 
 type ProcessAndUploadImageData = {
   storagePath: string,
