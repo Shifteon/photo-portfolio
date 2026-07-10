@@ -1,10 +1,20 @@
-'use server';
+"use server";
 
-import { Photo, PhotoDbInsertSchema, PhotoFormSchema, PhotoSchema, PhotoUpdateForm, PhotoUpdateFormSchema } from "@portfolio/types";
+import {
+  Photo,
+  PhotoDbInsertSchema,
+  PhotoFormSchema,
+  PhotoSchema,
+  PhotoUpdateForm,
+  PhotoUpdateFormSchema,
+} from "@portfolio/types";
 import { insertPhoto, getPhoto, updatePhotoRecord } from "@portfolio/api";
 import { revalidatePath } from "next/cache";
 import { processAndUploadImage } from "../services/photoService";
-import { convertStoragePathToFileName, deleteFile } from "../services/storageService";
+import {
+  convertStoragePathToFileName,
+  deleteFile,
+} from "../services/storageService";
 
 export type ActionState = {
   success: boolean;
@@ -14,7 +24,10 @@ export type ActionState = {
   errors?: any;
 };
 
-export const createPhoto = async (prevState: ActionState | null, formData: FormData): Promise<ActionState> => {
+export const createPhoto = async (
+  prevState: ActionState | null,
+  formData: FormData,
+): Promise<ActionState> => {
   try {
     const parsed = PhotoFormSchema.safeParse({
       title: formData.get("title"),
@@ -25,7 +38,7 @@ export const createPhoto = async (prevState: ActionState | null, formData: FormD
       return {
         success: false,
         status: 400,
-        message: 'Invalid form data',
+        message: "Invalid form data",
         errors: parsed.error.flatten().fieldErrors,
         data: null,
       };
@@ -44,13 +57,8 @@ export const createPhoto = async (prevState: ActionState | null, formData: FormD
       };
     }
 
-    const {
-      storagePath,
-      thumbnailPath,
-      width,
-      height,
-      aspectRatio,
-    } = processAndUploadImageResult.data;
+    const { storagePath, thumbnailPath, width, height, aspectRatio } =
+      processAndUploadImageResult.data;
 
     const photoToInsert = PhotoDbInsertSchema.parse({
       title: validPhoto.title,
@@ -67,7 +75,7 @@ export const createPhoto = async (prevState: ActionState | null, formData: FormD
       return {
         success: false,
         status: 500,
-        message: 'Database insertion failed',
+        message: "Database insertion failed",
         data: null,
       };
     }
@@ -77,7 +85,7 @@ export const createPhoto = async (prevState: ActionState | null, formData: FormD
     return {
       success: true,
       status: 200,
-      message: 'Photo uploaded successfully',
+      message: "Photo uploaded successfully",
       data: photoInsertResult.data,
     };
   } catch (error) {
@@ -85,29 +93,30 @@ export const createPhoto = async (prevState: ActionState | null, formData: FormD
     return {
       success: false,
       status: 500,
-      message: 'An unexpected error occurred',
+      message: "An unexpected error occurred",
       errors: error,
       data: null,
     };
   }
 };
 
-const executePhotoUpdate = async (newPhoto: PhotoUpdateForm, oldPhoto: Photo): Promise<{ success: true; data: Photo; } | { success: false }> => {
+const executePhotoUpdate = async (
+  newPhoto: PhotoUpdateForm,
+  oldPhoto: Photo,
+): Promise<{ success: true; data: Photo } | { success: false }> => {
   if (!newPhoto.file) {
     return await updatePhotoRecord({ id: newPhoto.id, title: newPhoto.title });
   }
 
-  const processAndUploadImageResult = await processAndUploadImage({ file: newPhoto.file, title: newPhoto.title });
+  const processAndUploadImageResult = await processAndUploadImage({
+    file: newPhoto.file,
+    title: newPhoto.title,
+  });
 
-  if (!processAndUploadImageResult.success) return { success: false, };
+  if (!processAndUploadImageResult.success) return { success: false };
 
-  const {
-    storagePath,
-    thumbnailPath,
-    width,
-    height,
-    aspectRatio,
-  } = processAndUploadImageResult.data;
+  const { storagePath, thumbnailPath, width, height, aspectRatio } =
+    processAndUploadImageResult.data;
 
   const updateRecordResult = await updatePhotoRecord({
     id: newPhoto.id,
@@ -127,13 +136,22 @@ const executePhotoUpdate = async (newPhoto: PhotoUpdateForm, oldPhoto: Photo): P
       deleteFile(convertStoragePathToFileName(oldPhoto.thumbnailPath)),
     ]);
   } catch (error) {
-    console.warn("Failed to delete one or more files: ", oldPhoto.storagePath, oldPhoto.thumbnailPath, " Error: ", error);
+    console.warn(
+      "Failed to delete one or more files: ",
+      oldPhoto.storagePath,
+      oldPhoto.thumbnailPath,
+      " Error: ",
+      error,
+    );
   }
 
   return { success: true, data: updateRecordResult.data };
-}
+};
 
-export const updatePhoto = async (prevState: ActionState | null, formData: FormData): Promise<ActionState> => {
+export const updatePhoto = async (
+  prevState: ActionState | null,
+  formData: FormData,
+): Promise<ActionState> => {
   try {
     const parsed = PhotoUpdateFormSchema.safeParse({
       id: Number(formData.get("id")),
@@ -145,7 +163,7 @@ export const updatePhoto = async (prevState: ActionState | null, formData: FormD
       return {
         success: false,
         status: 400,
-        message: 'Invalid form data',
+        message: "Invalid form data",
         errors: parsed.error.flatten().fieldErrors,
         data: null,
       };
@@ -161,9 +179,12 @@ export const updatePhoto = async (prevState: ActionState | null, formData: FormD
       return {
         success: false,
         status: currentPhotoRequest.status,
-        message: currentPhotoRequest.status === 404 ? "Photo not found" : "Unkown error",
+        message:
+          currentPhotoRequest.status === 404
+            ? "Photo not found"
+            : "Unkown error",
         data: null,
-      }
+      };
     }
     const photoJson = await currentPhotoRequest.json();
     const parsedPhoto = PhotoSchema.safeParse(photoJson);
@@ -172,7 +193,7 @@ export const updatePhoto = async (prevState: ActionState | null, formData: FormD
       return {
         success: false,
         status: 500,
-        message: 'Failed to get photo',
+        message: "Failed to get photo",
         data: null,
       };
     }
@@ -180,7 +201,12 @@ export const updatePhoto = async (prevState: ActionState | null, formData: FormD
     const oldPhoto = parsedPhoto.data;
 
     if (!newPhoto.file && oldPhoto.title === newPhoto.title) {
-      return { success: true, status: 200, message: "Nothing to change", data: null, };
+      return {
+        success: true,
+        status: 200,
+        message: "Nothing to change",
+        data: null,
+      };
     }
 
     const photoUpdateResult = await executePhotoUpdate(newPhoto, oldPhoto);
@@ -204,9 +230,9 @@ export const updatePhoto = async (prevState: ActionState | null, formData: FormD
     return {
       success: false,
       status: 500,
-      message: 'An unexpected error occurred',
+      message: "An unexpected error occurred",
       errors: error,
       data: null,
-    }
+    };
   }
 };

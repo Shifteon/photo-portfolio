@@ -12,9 +12,7 @@ export default async function CollectionsPage() {
       <div className="flex justify-between items-center">
         <h1 className="text-2xl font-bold">Collections</h1>
         <Link href="/collections/create">
-          <Button>
-            Create Collection
-          </Button>
+          <Button>Create Collection</Button>
         </Link>
       </div>
       <CollectionsGrid collections={collections} />

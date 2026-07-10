@@ -25,7 +25,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} flex h-screen bg-surface-container text-on-surface`}>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} flex h-screen bg-surface-container text-on-surface`}
+      >
         <AdminSideNav />
         <main className="flex-1 overflow-auto p-4 bg-background text-on-background rounded-l-4xl">
           {children}

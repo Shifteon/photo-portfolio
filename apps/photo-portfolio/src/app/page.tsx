@@ -14,9 +14,13 @@ export default async function Home() {
 
     // Check if response is okay
     if (!response.ok) {
-      // If 404, it might just be empty, or not created yet. 
+      // If 404, it might just be empty, or not created yet.
       // We will just show empty state.
-      console.warn("Home collection fetch failed:", response.status, await response.text());
+      console.warn(
+        "Home collection fetch failed:",
+        response.status,
+        await response.text(),
+      );
     } else {
       const collection: Collection = await response.json();
       console.log(collection);
@@ -25,7 +29,6 @@ export default async function Home() {
         photos = collection.photos;
       }
     }
-
   } catch (e) {
     console.error("Error fetching home collection:", e);
     error = "Failed to load gallery.";
@@ -37,7 +40,10 @@ export default async function Home() {
         <div className="border-b border-on-surface-variant">
           <h1 className="text-4xl md:text-6xl p-1 pb-0">
             Benjamin Wyatt
-            <span className="text-2xl text-on-surface-variant ml-1"> Photography</span>
+            <span className="text-2xl text-on-surface-variant ml-1">
+              {" "}
+              Photography
+            </span>
           </h1>
         </div>
       </header>
@@ -59,7 +65,9 @@ export default async function Home() {
       </main>
 
       <footer className="py-8 text-center text-sm text-on-surface-variant">
-        <p>&copy; {new Date().getFullYear()} Benjamin Wyatt. All rights reserved.</p>
+        <p>
+          &copy; {new Date().getFullYear()} Benjamin Wyatt. All rights reserved.
+        </p>
       </footer>
     </div>
   );

@@ -1,4 +1,3 @@
-
 import { Collection } from "@portfolio/types";
 import { CollectionCard } from "./CollectionCard";
 

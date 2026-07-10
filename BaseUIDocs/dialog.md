@@ -16,7 +16,7 @@ This example shows how to implement the component using Tailwind CSS.
 
 ```tsx
 /* index.tsx */
-import { Dialog } from '@base-ui/react/dialog';
+import { Dialog } from "@base-ui/react/dialog";
 
 export default function ExampleDialog() {
   return (
@@ -27,7 +27,9 @@ export default function ExampleDialog() {
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 min-h-dvh bg-black opacity-20 transition-all duration-150 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 dark:opacity-70 supports-[-webkit-touch-callout:none]:absolute" />
         <Dialog.Popup className="fixed top-1/2 left-1/2 -mt-8 w-96 max-w-[calc(100vw-3rem)] -translate-x-1/2 -translate-y-1/2 rounded-lg bg-gray-50 p-6 text-gray-900 outline outline-1 outline-gray-200 transition-all duration-150 data-[ending-style]:scale-90 data-[ending-style]:opacity-0 data-[starting-style]:scale-90 data-[starting-style]:opacity-0 dark:outline-gray-300">
-          <Dialog.Title className="-mt-1.5 mb-1 text-lg font-medium">Notifications</Dialog.Title>
+          <Dialog.Title className="-mt-1.5 mb-1 text-lg font-medium">
+            Notifications
+          </Dialog.Title>
           <Dialog.Description className="mb-6 text-base text-gray-600">
             You are all caught up. Good job!
           </Dialog.Description>
@@ -159,13 +161,15 @@ This example shows how to implement the component using CSS Modules.
 
 ```tsx
 /* index.tsx */
-import { Dialog } from '@base-ui/react/dialog';
-import styles from './index.module.css';
+import { Dialog } from "@base-ui/react/dialog";
+import styles from "./index.module.css";
 
 export default function ExampleDialog() {
   return (
     <Dialog.Root>
-      <Dialog.Trigger className={styles.Button}>View notifications</Dialog.Trigger>
+      <Dialog.Trigger className={styles.Button}>
+        View notifications
+      </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop className={styles.Backdrop} />
         <Dialog.Popup className={styles.Popup}>
@@ -188,7 +192,7 @@ export default function ExampleDialog() {
 Import the component and assemble its parts:
 
 ```jsx title="Anatomy"
-import { Dialog } from '@base-ui/react/dialog';
+import { Dialog } from "@base-ui/react/dialog";
 
 <Dialog.Root>
   <Dialog.Trigger />
@@ -269,9 +273,9 @@ It's also common to use `onOpenChange` if your app needs to do something when th
 In order to open a dialog using a menu, control the dialog state and open it imperatively using the `onClick` handler on the menu item.
 
 ```tsx {12-13,17-18,24-25,28-29} title="Connecting a dialog to a menu"
-import * as React from 'react';
-import { Dialog } from '@base-ui/react/dialog';
-import { Menu } from '@base-ui/react/menu';
+import * as React from "react";
+import { Dialog } from "@base-ui/react/dialog";
+import { Menu } from "@base-ui/react/menu";
 
 function ExampleMenu() {
   const [dialogOpen, setDialogOpen] = React.useState(false);
@@ -284,7 +288,9 @@ function ExampleMenu() {
           <Menu.Positioner>
             <Menu.Popup>
               {/* Open the dialog when the menu item is clicked */}
-              <Menu.Item onClick={() => setDialogOpen(true)}>Open dialog</Menu.Item>
+              <Menu.Item onClick={() => setDialogOpen(true)}>
+                Open dialog
+              </Menu.Item>
             </Menu.Popup>
           </Menu.Positioner>
         </Menu.Portal>
@@ -319,7 +325,7 @@ This example shows how to implement the component using Tailwind CSS.
 
 ```tsx
 /* index.tsx */
-import { Dialog } from '@base-ui/react/dialog';
+import { Dialog } from "@base-ui/react/dialog";
 
 export default function ExampleDialog() {
   return (
@@ -330,7 +336,9 @@ export default function ExampleDialog() {
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 min-h-dvh bg-black opacity-20 transition-all duration-150 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 dark:opacity-70 supports-[-webkit-touch-callout:none]:absolute" />
         <Dialog.Popup className="fixed top-[calc(50%+1.25rem*var(--nested-dialogs))] left-1/2 -mt-8 w-96 max-w-[calc(100vw-3rem)] -translate-x-1/2 -translate-y-1/2 scale-[calc(1-0.1*var(--nested-dialogs))] rounded-lg bg-gray-50 p-6 text-gray-900 outline outline-1 outline-gray-200 transition-all duration-150 data-[ending-style]:scale-90 data-[ending-style]:opacity-0 data-[nested-dialog-open]:after:absolute data-[nested-dialog-open]:after:inset-0 data-[nested-dialog-open]:after:rounded-[inherit] data-[nested-dialog-open]:after:bg-black/5 data-[starting-style]:scale-90 data-[starting-style]:opacity-0 dark:outline-gray-300">
-          <Dialog.Title className="-mt-1.5 mb-1 text-lg font-medium">Notifications</Dialog.Title>
+          <Dialog.Title className="-mt-1.5 mb-1 text-lg font-medium">
+            Notifications
+          </Dialog.Title>
           <Dialog.Description className="mb-6 text-base text-gray-600">
             You are all caught up. Good job!
           </Dialog.Description>
@@ -439,7 +447,11 @@ This example shows how to implement the component using CSS Modules.
   @media (prefers-color-scheme: dark) {
     @media (hover: hover) {
       &:hover {
-        background-color: color-mix(in oklch, var(--color-blue), transparent 85%);
+        background-color: color-mix(
+          in oklch,
+          var(--color-blue),
+          transparent 85%
+        );
       }
     }
 
@@ -501,7 +513,7 @@ This example shows how to implement the component using CSS Modules.
 
   &[data-nested-dialog-open] {
     &::after {
-      content: '';
+      content: "";
       inset: 0;
       position: absolute;
       border-radius: inherit;
@@ -546,13 +558,15 @@ This example shows how to implement the component using CSS Modules.
 
 ```tsx
 /* index.tsx */
-import { Dialog } from '@base-ui/react/dialog';
-import styles from './index.module.css';
+import { Dialog } from "@base-ui/react/dialog";
+import styles from "./index.module.css";
 
 export default function ExampleDialog() {
   return (
     <Dialog.Root>
-      <Dialog.Trigger className={styles.Button}>View notifications</Dialog.Trigger>
+      <Dialog.Trigger className={styles.Button}>
+        View notifications
+      </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop className={styles.Backdrop} />
         <Dialog.Popup className={styles.Popup}>
@@ -563,15 +577,21 @@ export default function ExampleDialog() {
           <div className={styles.Actions}>
             <div className={styles.ActionsLeft}>
               <Dialog.Root>
-                <Dialog.Trigger className={styles.GhostButton}>Customize</Dialog.Trigger>
+                <Dialog.Trigger className={styles.GhostButton}>
+                  Customize
+                </Dialog.Trigger>
                 <Dialog.Portal>
                   <Dialog.Popup className={styles.Popup}>
-                    <Dialog.Title className={styles.Title}>Customize notifications</Dialog.Title>
+                    <Dialog.Title className={styles.Title}>
+                      Customize notifications
+                    </Dialog.Title>
                     <Dialog.Description className={styles.Description}>
                       Review your settings here.
                     </Dialog.Description>
                     <div className={styles.Actions}>
-                      <Dialog.Close className={styles.Button}>Close</Dialog.Close>
+                      <Dialog.Close className={styles.Button}>
+                        Close
+                      </Dialog.Close>
                     </div>
                   </Dialog.Popup>
                 </Dialog.Portal>
@@ -601,15 +621,15 @@ This example shows how to implement the component using Tailwind CSS.
 
 ```tsx
 /* index.tsx */
-'use client';
-import * as React from 'react';
-import { AlertDialog } from '@base-ui/react/alert-dialog';
-import { Dialog } from '@base-ui/react/dialog';
+"use client";
+import * as React from "react";
+import { AlertDialog } from "@base-ui/react/alert-dialog";
+import { Dialog } from "@base-ui/react/dialog";
 
 export default function ExampleDialog() {
   const [dialogOpen, setDialogOpen] = React.useState(false);
   const [confirmationOpen, setConfirmationOpen] = React.useState(false);
-  const [textareaValue, setTextareaValue] = React.useState('');
+  const [textareaValue, setTextareaValue] = React.useState("");
 
   return (
     <Dialog.Root
@@ -620,7 +640,7 @@ export default function ExampleDialog() {
           setConfirmationOpen(true);
         } else {
           // Reset the text area value
-          setTextareaValue('');
+          setTextareaValue("");
           // Open or close the dialog normally
           setDialogOpen(open);
         }
@@ -632,7 +652,9 @@ export default function ExampleDialog() {
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 min-h-dvh bg-black opacity-20 transition-all duration-150 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 dark:opacity-70 supports-[-webkit-touch-callout:none]:absolute" />
         <Dialog.Popup className="fixed top-[calc(50%+1.25rem*var(--nested-dialogs))] left-1/2 -mt-8 w-96 max-w-[calc(100vw-3rem)] -translate-x-1/2 -translate-y-1/2 scale-[calc(1-0.1*var(--nested-dialogs))] rounded-lg bg-gray-50 p-6 text-gray-900 outline outline-1 outline-gray-200 transition-all duration-150 data-[ending-style]:scale-90 data-[ending-style]:opacity-0 data-[nested-dialog-open]:after:absolute data-[nested-dialog-open]:after:inset-0 data-[nested-dialog-open]:after:rounded-[inherit] data-[nested-dialog-open]:after:bg-black/5 data-[starting-style]:scale-90 data-[starting-style]:opacity-0 dark:outline-gray-300">
-          <Dialog.Title className="-mt-1.5 mb-1 text-lg font-medium">New tweet</Dialog.Title>
+          <Dialog.Title className="-mt-1.5 mb-1 text-lg font-medium">
+            New tweet
+          </Dialog.Title>
           <form
             className="mt-4 flex flex-col gap-6"
             onSubmit={(event) => {
@@ -664,7 +686,10 @@ export default function ExampleDialog() {
       </Dialog.Portal>
 
       {/* Confirmation dialog */}
-      <AlertDialog.Root open={confirmationOpen} onOpenChange={setConfirmationOpen}>
+      <AlertDialog.Root
+        open={confirmationOpen}
+        onOpenChange={setConfirmationOpen}
+      >
         <AlertDialog.Portal>
           <AlertDialog.Popup className="fixed top-[calc(50%+1.25rem*var(--nested-dialogs))] left-1/2 -mt-8 w-96 max-w-[calc(100vw-3rem)] -translate-x-1/2 -translate-y-1/2 scale-[calc(1-0.1*var(--nested-dialogs))] rounded-lg bg-gray-50 p-6 text-gray-900 outline outline-1 outline-gray-200 transition-all duration-150 data-[ending-style]:scale-90 data-[ending-style]:opacity-0 data-[nested-dialog-open]:after:absolute data-[nested-dialog-open]:after:inset-0 data-[nested-dialog-open]:after:rounded-[inherit] data-[nested-dialog-open]:after:bg-black/5 data-[starting-style]:scale-90 data-[starting-style]:opacity-0 dark:outline-gray-300">
             <AlertDialog.Title className="-mt-1.5 mb-1 text-lg font-medium">
@@ -766,7 +791,11 @@ This example shows how to implement the component using CSS Modules.
   @media (prefers-color-scheme: dark) {
     @media (hover: hover) {
       &:hover {
-        background-color: color-mix(in oklch, var(--color-red), transparent 85%);
+        background-color: color-mix(
+          in oklch,
+          var(--color-red),
+          transparent 85%
+        );
       }
     }
 
@@ -828,7 +857,7 @@ This example shows how to implement the component using CSS Modules.
 
   &[data-nested-dialog-open] {
     &::after {
-      content: '';
+      content: "";
       inset: 0;
       position: absolute;
       border-radius: inherit;
@@ -895,16 +924,16 @@ This example shows how to implement the component using CSS Modules.
 
 ```tsx
 /* index.tsx */
-'use client';
-import * as React from 'react';
-import { AlertDialog } from '@base-ui/react/alert-dialog';
-import { Dialog } from '@base-ui/react/dialog';
-import styles from './index.module.css';
+"use client";
+import * as React from "react";
+import { AlertDialog } from "@base-ui/react/alert-dialog";
+import { Dialog } from "@base-ui/react/dialog";
+import styles from "./index.module.css";
 
 export default function ExampleDialog() {
   const [dialogOpen, setDialogOpen] = React.useState(false);
   const [confirmationOpen, setConfirmationOpen] = React.useState(false);
-  const [textareaValue, setTextareaValue] = React.useState('');
+  const [textareaValue, setTextareaValue] = React.useState("");
 
   return (
     <Dialog.Root
@@ -915,7 +944,7 @@ export default function ExampleDialog() {
           setConfirmationOpen(true);
         } else {
           // Reset the text area value
-          setTextareaValue('');
+          setTextareaValue("");
           // Open or close the dialog normally
           setDialogOpen(open);
         }
@@ -952,15 +981,22 @@ export default function ExampleDialog() {
       </Dialog.Portal>
 
       {/* Confirmation dialog */}
-      <AlertDialog.Root open={confirmationOpen} onOpenChange={setConfirmationOpen}>
+      <AlertDialog.Root
+        open={confirmationOpen}
+        onOpenChange={setConfirmationOpen}
+      >
         <AlertDialog.Portal>
           <AlertDialog.Popup className={styles.Popup}>
-            <AlertDialog.Title className={styles.Title}>Discard tweet?</AlertDialog.Title>
+            <AlertDialog.Title className={styles.Title}>
+              Discard tweet?
+            </AlertDialog.Title>
             <AlertDialog.Description className={styles.Description}>
               Your tweet will be lost.
             </AlertDialog.Description>
             <div className={styles.Actions}>
-              <AlertDialog.Close className={styles.Button}>Go back</AlertDialog.Close>
+              <AlertDialog.Close className={styles.Button}>
+                Go back
+              </AlertDialog.Close>
               <button
                 type="button"
                 className={styles.Button}
@@ -992,10 +1028,10 @@ This example shows how to implement the component using Tailwind CSS.
 
 ```tsx
 /* index.tsx */
-'use client';
-import * as React from 'react';
-import { Dialog } from '@base-ui/react/dialog';
-import { ScrollArea } from '@base-ui/react/scroll-area';
+"use client";
+import * as React from "react";
+import { Dialog } from "@base-ui/react/dialog";
+import { ScrollArea } from "@base-ui/react/scroll-area";
 
 export default function OutsideScrollDialog() {
   const popupRef = React.useRef<HTMLDivElement>(null);
@@ -1031,8 +1067,8 @@ export default function OutsideScrollDialog() {
                   </div>
 
                   <Dialog.Description className="m-0 mb-6 text-base leading-[1.6rem] text-gray-600">
-                    This layout keeps an outer container scrollable while the dialog can extend past
-                    the bottom edge.
+                    This layout keeps an outer container scrollable while the
+                    dialog can extend past the bottom edge.
                   </Dialog.Description>
 
                   <div className="mb-[1.75rem] flex flex-col gap-6">
@@ -1060,7 +1096,7 @@ export default function OutsideScrollDialog() {
   );
 }
 
-function XIcon(props: React.ComponentProps<'svg'>) {
+function XIcon(props: React.ComponentProps<"svg">) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -1082,88 +1118,88 @@ function XIcon(props: React.ComponentProps<'svg'>) {
 
 const CONTENT_SECTIONS = [
   {
-    title: 'What a dialog is for',
-    body: 'Use a dialog when you need the user to complete a focused task or read something important without navigating away. It opens on top of the page and returns focus back where it started when closed.',
+    title: "What a dialog is for",
+    body: "Use a dialog when you need the user to complete a focused task or read something important without navigating away. It opens on top of the page and returns focus back where it started when closed.",
   },
   {
-    title: 'Anatomy at a glance',
-    body: 'Root, Trigger, Portal, Backdrop, Viewport, Popup, Title, Description, Close. Keep the title short and the first paragraph specific so screen readers announce something meaningful.',
+    title: "Anatomy at a glance",
+    body: "Root, Trigger, Portal, Backdrop, Viewport, Popup, Title, Description, Close. Keep the title short and the first paragraph specific so screen readers announce something meaningful.",
   },
   {
-    title: 'Opening and closing',
-    body: 'Control it using external state via the `open` and `onOpenChange` props, or let it manage state for you internally.',
+    title: "Opening and closing",
+    body: "Control it using external state via the `open` and `onOpenChange` props, or let it manage state for you internally.",
   },
   {
-    title: 'Keyboard and focus behavior',
-    body: 'Focus moves inside the dialog when it opens. Tab and Shift+Tab loop within, and Esc requests close.',
+    title: "Keyboard and focus behavior",
+    body: "Focus moves inside the dialog when it opens. Tab and Shift+Tab loop within, and Esc requests close.",
   },
   {
-    title: 'Accessible labeling',
-    body: 'Set an explicit title and description using the `Dialog.Title` and `Dialog.Description` components.',
+    title: "Accessible labeling",
+    body: "Set an explicit title and description using the `Dialog.Title` and `Dialog.Description` components.",
   },
   {
-    title: 'Backdrop and page scrolling',
-    body: 'The backdrop visually separates layers while background content is inert. Don’t rely on dimness alone—keep copy clear and buttons obvious so actions are easy to choose.',
+    title: "Backdrop and page scrolling",
+    body: "The backdrop visually separates layers while background content is inert. Don’t rely on dimness alone—keep copy clear and buttons obvious so actions are easy to choose.",
   },
   {
-    title: 'Portals and stacking',
-    body: 'Dialogs render in a portal so they sit above the `isolation: isolate` app content and avoid local z-index wars.',
+    title: "Portals and stacking",
+    body: "Dialogs render in a portal so they sit above the `isolation: isolate` app content and avoid local z-index wars.",
   },
   {
-    title: 'Viewport overflow',
-    body: 'Let long content overflow the bottom edge and reveal as you scroll the page container. Keep generous padding at the top and bottom so the dialog doesn’t feel jammed against the edges.',
+    title: "Viewport overflow",
+    body: "Let long content overflow the bottom edge and reveal as you scroll the page container. Keep generous padding at the top and bottom so the dialog doesn’t feel jammed against the edges.",
   },
   {
-    title: 'Nested dialogs and confirmations',
-    body: 'If closing a dialog needs confirmation, open a child alert dialog rather than mutating the current one. The parent stays visible behind it; only the topmost layer should feel interactive.',
+    title: "Nested dialogs and confirmations",
+    body: "If closing a dialog needs confirmation, open a child alert dialog rather than mutating the current one. The parent stays visible behind it; only the topmost layer should feel interactive.",
   },
   {
-    title: 'Transitions that respect motion settings',
-    body: 'Use small, fast transitions (opacity plus a few pixels of Y translation or scale). Subtle motion helps people notice what changed without slowing them down.',
+    title: "Transitions that respect motion settings",
+    body: "Use small, fast transitions (opacity plus a few pixels of Y translation or scale). Subtle motion helps people notice what changed without slowing them down.",
   },
   {
-    title: 'Controlled vs. uncontrolled',
-    body: 'Controlled state is best when other parts of the page need to react to open/close. Uncontrolled is fine for local cases where only the dialog matters.',
+    title: "Controlled vs. uncontrolled",
+    body: "Controlled state is best when other parts of the page need to react to open/close. Uncontrolled is fine for local cases where only the dialog matters.",
   },
   {
-    title: 'Close affordances',
-    body: 'Always offer a visible close button in the corner. Don’t rely only on Esc or the backdrop for pointer outside presses. Touch screen readers and accessibility users benefit from a clear, targetable control to click to close the dialog.',
+    title: "Close affordances",
+    body: "Always offer a visible close button in the corner. Don’t rely only on Esc or the backdrop for pointer outside presses. Touch screen readers and accessibility users benefit from a clear, targetable control to click to close the dialog.",
   },
   {
-    title: 'Forms inside dialogs',
-    body: 'Keep forms short; longer flows usually deserve a full page. Validate inline, keep button text specific (“Create project”), and disable destructive actions until the input is valid.',
+    title: "Forms inside dialogs",
+    body: "Keep forms short; longer flows usually deserve a full page. Validate inline, keep button text specific (“Create project”), and disable destructive actions until the input is valid.",
   },
   {
-    title: 'Content guidelines',
-    body: 'Lead with the outcome (“Rename project?”) and follow with one or two short, concrete sentences. Avoid long prose; link out for details instead.',
+    title: "Content guidelines",
+    body: "Lead with the outcome (“Rename project?”) and follow with one or two short, concrete sentences. Avoid long prose; link out for details instead.",
   },
   {
-    title: 'SSR and hydration notes',
-    body: 'Because dialogs render in a portal, make sure your portal container exists on the client.',
+    title: "SSR and hydration notes",
+    body: "Because dialogs render in a portal, make sure your portal container exists on the client.",
   },
   {
-    title: 'Mobile ergonomics',
-    body: 'Use larger touch targets and keep the close button reachable with the thumb. Avoid full-screen modals unless the task truly needs a whole screen.',
+    title: "Mobile ergonomics",
+    body: "Use larger touch targets and keep the close button reachable with the thumb. Avoid full-screen modals unless the task truly needs a whole screen.",
   },
   {
-    title: 'Theming and density',
-    body: 'Match spacing and corner radius to your system. Use a slightly denser layout than pages so the dialog feels purpose-built, not like a mini web page.',
+    title: "Theming and density",
+    body: "Match spacing and corner radius to your system. Use a slightly denser layout than pages so the dialog feels purpose-built, not like a mini web page.",
   },
   {
-    title: 'Internationalization',
-    body: 'Plan for longer text. Buttons can grow to two lines; titles should wrap gracefully. Keep destructive terms consistent across locales.',
+    title: "Internationalization",
+    body: "Plan for longer text. Buttons can grow to two lines; titles should wrap gracefully. Keep destructive terms consistent across locales.",
   },
   {
-    title: 'Performance',
-    body: 'Children are mounted lazily when the dialog opens. If the dialog can reopen often, consider the `keepMounted` prop sparingly to perform the work only once on mount to avoid re-initializing complex React trees on each open.',
+    title: "Performance",
+    body: "Children are mounted lazily when the dialog opens. If the dialog can reopen often, consider the `keepMounted` prop sparingly to perform the work only once on mount to avoid re-initializing complex React trees on each open.",
   },
   {
-    title: 'When a popover is better',
-    body: 'If the content is a small hint or a few quick actions anchored to a control, use a popover or menu instead of a dialog. Dialogs interrupt on purpose—use that sparingly.',
+    title: "When a popover is better",
+    body: "If the content is a small hint or a few quick actions anchored to a control, use a popover or menu instead of a dialog. Dialogs interrupt on purpose—use that sparingly.",
   },
   {
-    title: 'Follow-up and cleanup',
-    body: 'After a successful action, close the dialog and show confirmation in context (toast, inline message, or updated UI) so people can see the result of what they just did.',
+    title: "Follow-up and cleanup",
+    body: "After a successful action, close the dialog and show confirmation in context (toast, inline message, or updated UI) so people can see the result of what they just did.",
   },
 ];
 ```
@@ -1216,7 +1252,11 @@ This example shows how to implement the component using CSS Modules.
   transition-property: -webkit-backdrop-filter, backdrop-filter, opacity;
   transition-timing-function: var(--ease-out-fast);
   backdrop-filter: blur(1.5px);
-  background-image: linear-gradient(to bottom, rgb(0 0 0 / 5%) 0, rgb(0 0 0 / 10%) 50%);
+  background-image: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 5%) 0,
+    rgb(0 0 0 / 10%) 50%
+  );
 
   @media (prefers-color-scheme: dark) {
     opacity: 0.7;
@@ -1295,7 +1335,7 @@ This example shows how to implement the component using CSS Modules.
   background-color: var(--color-gray-500);
 
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 50%;
     left: 50%;
@@ -1432,11 +1472,11 @@ This example shows how to implement the component using CSS Modules.
 
 ```tsx
 /* index.tsx */
-'use client';
-import * as React from 'react';
-import { Dialog } from '@base-ui/react/dialog';
-import { ScrollArea } from '@base-ui/react/scroll-area';
-import styles from './index.module.css';
+"use client";
+import * as React from "react";
+import { Dialog } from "@base-ui/react/dialog";
+import { ScrollArea } from "@base-ui/react/scroll-area";
+import styles from "./index.module.css";
 
 export default function OutsideScrollDialog() {
   const popupRef = React.useRef<HTMLDivElement>(null);
@@ -1446,10 +1486,17 @@ export default function OutsideScrollDialog() {
       <Dialog.Portal>
         <Dialog.Backdrop className={styles.Backdrop} />
         <Dialog.Viewport className={styles.Viewport}>
-          <ScrollArea.Root style={{ position: undefined }} className={styles.ScrollViewport}>
+          <ScrollArea.Root
+            style={{ position: undefined }}
+            className={styles.ScrollViewport}
+          >
             <ScrollArea.Viewport className={styles.ScrollViewport}>
               <ScrollArea.Content className={styles.ScrollContent}>
-                <Dialog.Popup ref={popupRef} className={styles.Popup} initialFocus={popupRef}>
+                <Dialog.Popup
+                  ref={popupRef}
+                  className={styles.Popup}
+                  initialFocus={popupRef}
+                >
                   <div className={styles.PopupHeader}>
                     <Dialog.Title className={styles.Title}>Dialog</Dialog.Title>
                     <Dialog.Close className={styles.Close} aria-label="Close">
@@ -1458,8 +1505,8 @@ export default function OutsideScrollDialog() {
                   </div>
 
                   <Dialog.Description className={styles.Description}>
-                    This layout keeps an outer container scrollable while the dialog can extend past
-                    the bottom edge.
+                    This layout keeps an outer container scrollable while the
+                    dialog can extend past the bottom edge.
                   </Dialog.Description>
 
                   <div className={styles.Body}>
@@ -1483,7 +1530,7 @@ export default function OutsideScrollDialog() {
   );
 }
 
-function XIcon(props: React.ComponentProps<'svg'>) {
+function XIcon(props: React.ComponentProps<"svg">) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -1505,88 +1552,88 @@ function XIcon(props: React.ComponentProps<'svg'>) {
 
 const CONTENT_SECTIONS = [
   {
-    title: 'What a dialog is for',
-    body: 'Use a dialog when you need the user to complete a focused task or read something important without navigating away. It opens on top of the page and returns focus back where it started when closed.',
+    title: "What a dialog is for",
+    body: "Use a dialog when you need the user to complete a focused task or read something important without navigating away. It opens on top of the page and returns focus back where it started when closed.",
   },
   {
-    title: 'Anatomy at a glance',
-    body: 'Root, Trigger, Portal, Backdrop, Viewport, Popup, Title, Description, Close. Keep the title short and the first paragraph specific so screen readers announce something meaningful.',
+    title: "Anatomy at a glance",
+    body: "Root, Trigger, Portal, Backdrop, Viewport, Popup, Title, Description, Close. Keep the title short and the first paragraph specific so screen readers announce something meaningful.",
   },
   {
-    title: 'Opening and closing',
-    body: 'Control it using external state via the `open` and `onOpenChange` props, or let it manage state for you internally.',
+    title: "Opening and closing",
+    body: "Control it using external state via the `open` and `onOpenChange` props, or let it manage state for you internally.",
   },
   {
-    title: 'Keyboard and focus behavior',
-    body: 'Focus moves inside the dialog when it opens. Tab and Shift+Tab loop within, and Esc requests close.',
+    title: "Keyboard and focus behavior",
+    body: "Focus moves inside the dialog when it opens. Tab and Shift+Tab loop within, and Esc requests close.",
   },
   {
-    title: 'Accessible labeling',
-    body: 'Set an explicit title and description using the `Dialog.Title` and `Dialog.Description` components.',
+    title: "Accessible labeling",
+    body: "Set an explicit title and description using the `Dialog.Title` and `Dialog.Description` components.",
   },
   {
-    title: 'Backdrop and page scrolling',
-    body: 'The backdrop visually separates layers while background content is inert. Don’t rely on dimness alone—keep copy clear and buttons obvious so actions are easy to choose.',
+    title: "Backdrop and page scrolling",
+    body: "The backdrop visually separates layers while background content is inert. Don’t rely on dimness alone—keep copy clear and buttons obvious so actions are easy to choose.",
   },
   {
-    title: 'Portals and stacking',
-    body: 'Dialogs render in a portal so they sit above the `isolation: isolate` app content and avoid local z-index wars.',
+    title: "Portals and stacking",
+    body: "Dialogs render in a portal so they sit above the `isolation: isolate` app content and avoid local z-index wars.",
   },
   {
-    title: 'Viewport overflow',
-    body: 'Let long content overflow the bottom edge and reveal as you scroll the page container. Keep generous padding at the top and bottom so the dialog doesn’t feel jammed against the edges.',
+    title: "Viewport overflow",
+    body: "Let long content overflow the bottom edge and reveal as you scroll the page container. Keep generous padding at the top and bottom so the dialog doesn’t feel jammed against the edges.",
   },
   {
-    title: 'Nested dialogs and confirmations',
-    body: 'If closing a dialog needs confirmation, open a child alert dialog rather than mutating the current one. The parent stays visible behind it; only the topmost layer should feel interactive.',
+    title: "Nested dialogs and confirmations",
+    body: "If closing a dialog needs confirmation, open a child alert dialog rather than mutating the current one. The parent stays visible behind it; only the topmost layer should feel interactive.",
   },
   {
-    title: 'Transitions that respect motion settings',
-    body: 'Use small, fast transitions (opacity plus a few pixels of Y translation or scale). Subtle motion helps people notice what changed without slowing them down.',
+    title: "Transitions that respect motion settings",
+    body: "Use small, fast transitions (opacity plus a few pixels of Y translation or scale). Subtle motion helps people notice what changed without slowing them down.",
   },
   {
-    title: 'Controlled vs. uncontrolled',
-    body: 'Controlled state is best when other parts of the page need to react to open/close. Uncontrolled is fine for local cases where only the dialog matters.',
+    title: "Controlled vs. uncontrolled",
+    body: "Controlled state is best when other parts of the page need to react to open/close. Uncontrolled is fine for local cases where only the dialog matters.",
   },
   {
-    title: 'Close affordances',
-    body: 'Always offer a visible close button in the corner. Don’t rely only on Esc or the backdrop for pointer outside presses. Touch screen readers and accessibility users benefit from a clear, targetable control to click to close the dialog.',
+    title: "Close affordances",
+    body: "Always offer a visible close button in the corner. Don’t rely only on Esc or the backdrop for pointer outside presses. Touch screen readers and accessibility users benefit from a clear, targetable control to click to close the dialog.",
   },
   {
-    title: 'Forms inside dialogs',
-    body: 'Keep forms short; longer flows usually deserve a full page. Validate inline, keep button text specific (“Create project”), and disable destructive actions until the input is valid.',
+    title: "Forms inside dialogs",
+    body: "Keep forms short; longer flows usually deserve a full page. Validate inline, keep button text specific (“Create project”), and disable destructive actions until the input is valid.",
   },
   {
-    title: 'Content guidelines',
-    body: 'Lead with the outcome (“Rename project?”) and follow with one or two short, concrete sentences. Avoid long prose; link out for details instead.',
+    title: "Content guidelines",
+    body: "Lead with the outcome (“Rename project?”) and follow with one or two short, concrete sentences. Avoid long prose; link out for details instead.",
   },
   {
-    title: 'SSR and hydration notes',
-    body: 'Because dialogs render in a portal, make sure your portal container exists on the client.',
+    title: "SSR and hydration notes",
+    body: "Because dialogs render in a portal, make sure your portal container exists on the client.",
   },
   {
-    title: 'Mobile ergonomics',
-    body: 'Use larger touch targets and keep the close button reachable with the thumb. Avoid full-screen modals unless the task truly needs a whole screen.',
+    title: "Mobile ergonomics",
+    body: "Use larger touch targets and keep the close button reachable with the thumb. Avoid full-screen modals unless the task truly needs a whole screen.",
   },
   {
-    title: 'Theming and density',
-    body: 'Match spacing and corner radius to your system. Use a slightly denser layout than pages so the dialog feels purpose-built, not like a mini web page.',
+    title: "Theming and density",
+    body: "Match spacing and corner radius to your system. Use a slightly denser layout than pages so the dialog feels purpose-built, not like a mini web page.",
   },
   {
-    title: 'Internationalization',
-    body: 'Plan for longer text. Buttons can grow to two lines; titles should wrap gracefully. Keep destructive terms consistent across locales.',
+    title: "Internationalization",
+    body: "Plan for longer text. Buttons can grow to two lines; titles should wrap gracefully. Keep destructive terms consistent across locales.",
   },
   {
-    title: 'Performance',
-    body: 'Children are mounted lazily when the dialog opens. If the dialog can reopen often, consider the `keepMounted` prop sparingly to perform the work only once on mount to avoid re-initializing complex React trees on each open.',
+    title: "Performance",
+    body: "Children are mounted lazily when the dialog opens. If the dialog can reopen often, consider the `keepMounted` prop sparingly to perform the work only once on mount to avoid re-initializing complex React trees on each open.",
   },
   {
-    title: 'When a popover is better',
-    body: 'If the content is a small hint or a few quick actions anchored to a control, use a popover or menu instead of a dialog. Dialogs interrupt on purpose—use that sparingly.',
+    title: "When a popover is better",
+    body: "If the content is a small hint or a few quick actions anchored to a control, use a popover or menu instead of a dialog. Dialogs interrupt on purpose—use that sparingly.",
   },
   {
-    title: 'Follow-up and cleanup',
-    body: 'After a successful action, close the dialog and show confirmation in context (toast, inline message, or updated UI) so people can see the result of what they just did.',
+    title: "Follow-up and cleanup",
+    body: "After a successful action, close the dialog and show confirmation in context (toast, inline message, or updated UI) so people can see the result of what they just did.",
   },
 ];
 ```
@@ -1603,9 +1650,9 @@ This example shows how to implement the component using Tailwind CSS.
 
 ```tsx
 /* index.tsx */
-import * as React from 'react';
-import { Dialog } from '@base-ui/react/dialog';
-import { ScrollArea } from '@base-ui/react/scroll-area';
+import * as React from "react";
+import { Dialog } from "@base-ui/react/dialog";
+import { ScrollArea } from "@base-ui/react/scroll-area";
 
 export default function InsideScrollDialog() {
   return (
@@ -1623,7 +1670,8 @@ export default function InsideScrollDialog() {
               </Dialog.Title>
             </div>
             <Dialog.Description className="m-0 mb-4 text-base leading-[1.6rem] text-[var(--color-gray-600)]">
-              This layout keeps the popup fully on screen while allowing its content to scroll.
+              This layout keeps the popup fully on screen while allowing its
+              content to scroll.
             </Dialog.Description>
             <ScrollArea.Root className="relative flex min-h-0 flex-1 overflow-hidden before:absolute before:top-0 before:h-px before:w-full before:bg-[var(--color-gray-200)] before:content-[''] after:absolute after:bottom-0 after:h-px after:w-full after:bg-[var(--color-gray-200)] after:content-['']">
               <ScrollArea.Viewport className="flex-1 min-h-0 overflow-y-auto overscroll-contain py-6 pr-6 pl-1 focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-[var(--color-blue)]">
@@ -1658,88 +1706,88 @@ export default function InsideScrollDialog() {
 
 const CONTENT_SECTIONS = [
   {
-    title: 'What a dialog is for',
-    body: 'Use a dialog when you need the user to complete a focused task or read something important without navigating away. It opens on top of the page and returns focus back where it started when closed.',
+    title: "What a dialog is for",
+    body: "Use a dialog when you need the user to complete a focused task or read something important without navigating away. It opens on top of the page and returns focus back where it started when closed.",
   },
   {
-    title: 'Anatomy at a glance',
-    body: 'Root, Trigger, Portal, Backdrop, Popup, Title/Description, Close. Keep the title short and the first paragraph specific so screen readers announce something meaningful.',
+    title: "Anatomy at a glance",
+    body: "Root, Trigger, Portal, Backdrop, Popup, Title/Description, Close. Keep the title short and the first paragraph specific so screen readers announce something meaningful.",
   },
   {
-    title: 'Opening and closing',
-    body: 'Control it using external state via the `open` and `onOpenChange` props, or let it manage state for you internally.',
+    title: "Opening and closing",
+    body: "Control it using external state via the `open` and `onOpenChange` props, or let it manage state for you internally.",
   },
   {
-    title: 'Keyboard and focus behavior',
-    body: 'Focus moves inside the dialog when it opens. Tab and Shift+Tab loop within, and Esc requests close.',
+    title: "Keyboard and focus behavior",
+    body: "Focus moves inside the dialog when it opens. Tab and Shift+Tab loop within, and Esc requests close.",
   },
   {
-    title: 'Accessible labeling',
-    body: 'Set an explicit title and description using the `Dialog.Title` and `Dialog.Description` components.',
+    title: "Accessible labeling",
+    body: "Set an explicit title and description using the `Dialog.Title` and `Dialog.Description` components.",
   },
   {
-    title: 'Backdrop and page scrolling',
-    body: 'The backdrop visually separates layers while background content is inert. Don’t rely on dimness alone—keep copy clear and buttons obvious so actions are easy to choose.',
+    title: "Backdrop and page scrolling",
+    body: "The backdrop visually separates layers while background content is inert. Don’t rely on dimness alone—keep copy clear and buttons obvious so actions are easy to choose.",
   },
   {
-    title: 'Portals and stacking',
-    body: 'Dialogs render in a portal so they sit above the `isolation: isolate` app content and avoid local z-index wars.',
+    title: "Portals and stacking",
+    body: "Dialogs render in a portal so they sit above the `isolation: isolate` app content and avoid local z-index wars.",
   },
   {
-    title: 'Viewport overflow',
-    body: 'Let long content overflow the bottom edge and reveal as you scroll the page container. Keep generous padding at the top and bottom so the dialog doesn’t feel jammed against the edges.',
+    title: "Viewport overflow",
+    body: "Let long content overflow the bottom edge and reveal as you scroll the page container. Keep generous padding at the top and bottom so the dialog doesn’t feel jammed against the edges.",
   },
   {
-    title: 'Nested dialogs and confirmations',
-    body: 'If closing a dialog needs confirmation, open a child alert dialog rather than mutating the current one. The parent stays visible behind it; only the topmost layer should feel interactive.',
+    title: "Nested dialogs and confirmations",
+    body: "If closing a dialog needs confirmation, open a child alert dialog rather than mutating the current one. The parent stays visible behind it; only the topmost layer should feel interactive.",
   },
   {
-    title: 'Transitions that respect motion settings',
-    body: 'Use small, fast transitions (opacity plus a few pixels of Y translation or scale). Subtle motion helps people notice what changed without slowing them down.',
+    title: "Transitions that respect motion settings",
+    body: "Use small, fast transitions (opacity plus a few pixels of Y translation or scale). Subtle motion helps people notice what changed without slowing them down.",
   },
   {
-    title: 'Controlled vs. uncontrolled',
-    body: 'Controlled state is best when other parts of the page need to react to open/close. Uncontrolled is fine for local cases where only the dialog matters.',
+    title: "Controlled vs. uncontrolled",
+    body: "Controlled state is best when other parts of the page need to react to open/close. Uncontrolled is fine for local cases where only the dialog matters.",
   },
   {
-    title: 'Close affordances',
-    body: 'Always offer a visible close button in the corner. Don’t rely only on Esc or the backdrop for pointer outside presses. Touch screen readers and accessibility users benefit from a clear, targetable control to click to close the dialog.',
+    title: "Close affordances",
+    body: "Always offer a visible close button in the corner. Don’t rely only on Esc or the backdrop for pointer outside presses. Touch screen readers and accessibility users benefit from a clear, targetable control to click to close the dialog.",
   },
   {
-    title: 'Forms inside dialogs',
-    body: 'Keep forms short; longer flows usually deserve a full page. Validate inline, keep button text specific (“Create project”), and disable destructive actions until the input is valid.',
+    title: "Forms inside dialogs",
+    body: "Keep forms short; longer flows usually deserve a full page. Validate inline, keep button text specific (“Create project”), and disable destructive actions until the input is valid.",
   },
   {
-    title: 'Content guidelines',
-    body: 'Lead with the outcome (“Rename project?”) and follow with one or two short, concrete sentences. Avoid long prose; link out for details instead.',
+    title: "Content guidelines",
+    body: "Lead with the outcome (“Rename project?”) and follow with one or two short, concrete sentences. Avoid long prose; link out for details instead.",
   },
   {
-    title: 'SSR and hydration notes',
-    body: 'Because dialogs render in a portal, make sure your portal container exists on the client.',
+    title: "SSR and hydration notes",
+    body: "Because dialogs render in a portal, make sure your portal container exists on the client.",
   },
   {
-    title: 'Mobile ergonomics',
-    body: 'Use larger touch targets and keep the close button reachable with the thumb. Avoid full-screen modals unless the task truly needs a whole screen.',
+    title: "Mobile ergonomics",
+    body: "Use larger touch targets and keep the close button reachable with the thumb. Avoid full-screen modals unless the task truly needs a whole screen.",
   },
   {
-    title: 'Theming and density',
-    body: 'Match spacing and corner radius to your system. Use a slightly denser layout than pages so the dialog feels purpose-built, not like a mini web page.',
+    title: "Theming and density",
+    body: "Match spacing and corner radius to your system. Use a slightly denser layout than pages so the dialog feels purpose-built, not like a mini web page.",
   },
   {
-    title: 'Internationalization',
-    body: 'Plan for longer text. Buttons can grow to two lines; titles should wrap gracefully. Keep destructive terms consistent across locales.',
+    title: "Internationalization",
+    body: "Plan for longer text. Buttons can grow to two lines; titles should wrap gracefully. Keep destructive terms consistent across locales.",
   },
   {
-    title: 'Performance',
-    body: 'Children are mounted lazily when the dialog opens. If the dialog can reopen often, consider the `keepMounted` prop sparingly to perform the work only once on mount to avoid re-initializing complex React trees on each open.',
+    title: "Performance",
+    body: "Children are mounted lazily when the dialog opens. If the dialog can reopen often, consider the `keepMounted` prop sparingly to perform the work only once on mount to avoid re-initializing complex React trees on each open.",
   },
   {
-    title: 'When a popover is better',
-    body: 'If the content is a small hint or a few quick actions anchored to a control, use a popover or menu instead of a dialog. Dialogs interrupt on purpose—use that sparingly.',
+    title: "When a popover is better",
+    body: "If the content is a small hint or a few quick actions anchored to a control, use a popover or menu instead of a dialog. Dialogs interrupt on purpose—use that sparingly.",
   },
   {
-    title: 'Follow-up and cleanup',
-    body: 'After a successful action, close the dialog and show confirmation in context (toast, inline message, or updated UI) so people can see the result of what they just did.',
+    title: "Follow-up and cleanup",
+    body: "After a successful action, close the dialog and show confirmation in context (toast, inline message, or updated UI) so people can see the result of what they just did.",
   },
 ];
 ```
@@ -1863,7 +1911,7 @@ This example shows how to implement the component using CSS Modules.
   background-color: var(--color-gray-500);
 
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 50%;
     left: 50%;
@@ -1935,7 +1983,7 @@ This example shows how to implement the component using CSS Modules.
 
   &::before,
   &::after {
-    content: '';
+    content: "";
     position: absolute;
     height: 1px;
     width: 100%;
@@ -2000,10 +2048,10 @@ This example shows how to implement the component using CSS Modules.
 
 ```tsx
 /* index.tsx */
-import * as React from 'react';
-import { Dialog } from '@base-ui/react/dialog';
-import { ScrollArea } from '@base-ui/react/scroll-area';
-import styles from './index.module.css';
+import * as React from "react";
+import { Dialog } from "@base-ui/react/dialog";
+import { ScrollArea } from "@base-ui/react/scroll-area";
+import styles from "./index.module.css";
 
 export default function InsideScrollDialog() {
   return (
@@ -2017,7 +2065,8 @@ export default function InsideScrollDialog() {
               <Dialog.Title className={styles.Title}>Dialog</Dialog.Title>
             </div>
             <Dialog.Description className={styles.Description}>
-              This layout keeps the popup fully on screen while allowing its content to scroll.
+              This layout keeps the popup fully on screen while allowing its
+              content to scroll.
             </Dialog.Description>
             <ScrollArea.Root className={styles.Body}>
               <ScrollArea.Viewport className={styles.BodyViewport}>
@@ -2046,88 +2095,88 @@ export default function InsideScrollDialog() {
 
 const CONTENT_SECTIONS = [
   {
-    title: 'What a dialog is for',
-    body: 'Use a dialog when you need the user to complete a focused task or read something important without navigating away. It opens on top of the page and returns focus back where it started when closed.',
+    title: "What a dialog is for",
+    body: "Use a dialog when you need the user to complete a focused task or read something important without navigating away. It opens on top of the page and returns focus back where it started when closed.",
   },
   {
-    title: 'Anatomy at a glance',
-    body: 'Root, Trigger, Portal, Backdrop, Popup, Title/Description, Close. Keep the title short and the first paragraph specific so screen readers announce something meaningful.',
+    title: "Anatomy at a glance",
+    body: "Root, Trigger, Portal, Backdrop, Popup, Title/Description, Close. Keep the title short and the first paragraph specific so screen readers announce something meaningful.",
   },
   {
-    title: 'Opening and closing',
-    body: 'Control it using external state via the `open` and `onOpenChange` props, or let it manage state for you internally.',
+    title: "Opening and closing",
+    body: "Control it using external state via the `open` and `onOpenChange` props, or let it manage state for you internally.",
   },
   {
-    title: 'Keyboard and focus behavior',
-    body: 'Focus moves inside the dialog when it opens. Tab and Shift+Tab loop within, and Esc requests close.',
+    title: "Keyboard and focus behavior",
+    body: "Focus moves inside the dialog when it opens. Tab and Shift+Tab loop within, and Esc requests close.",
   },
   {
-    title: 'Accessible labeling',
-    body: 'Set an explicit title and description using the `Dialog.Title` and `Dialog.Description` components.',
+    title: "Accessible labeling",
+    body: "Set an explicit title and description using the `Dialog.Title` and `Dialog.Description` components.",
   },
   {
-    title: 'Backdrop and page scrolling',
-    body: 'The backdrop visually separates layers while background content is inert. Don’t rely on dimness alone—keep copy clear and buttons obvious so actions are easy to choose.',
+    title: "Backdrop and page scrolling",
+    body: "The backdrop visually separates layers while background content is inert. Don’t rely on dimness alone—keep copy clear and buttons obvious so actions are easy to choose.",
   },
   {
-    title: 'Portals and stacking',
-    body: 'Dialogs render in a portal so they sit above the `isolation: isolate` app content and avoid local z-index wars.',
+    title: "Portals and stacking",
+    body: "Dialogs render in a portal so they sit above the `isolation: isolate` app content and avoid local z-index wars.",
   },
   {
-    title: 'Viewport overflow',
-    body: 'Let long content overflow the bottom edge and reveal as you scroll the page container. Keep generous padding at the top and bottom so the dialog doesn’t feel jammed against the edges.',
+    title: "Viewport overflow",
+    body: "Let long content overflow the bottom edge and reveal as you scroll the page container. Keep generous padding at the top and bottom so the dialog doesn’t feel jammed against the edges.",
   },
   {
-    title: 'Nested dialogs and confirmations',
-    body: 'If closing a dialog needs confirmation, open a child alert dialog rather than mutating the current one. The parent stays visible behind it; only the topmost layer should feel interactive.',
+    title: "Nested dialogs and confirmations",
+    body: "If closing a dialog needs confirmation, open a child alert dialog rather than mutating the current one. The parent stays visible behind it; only the topmost layer should feel interactive.",
   },
   {
-    title: 'Transitions that respect motion settings',
-    body: 'Use small, fast transitions (opacity plus a few pixels of Y translation or scale). Subtle motion helps people notice what changed without slowing them down.',
+    title: "Transitions that respect motion settings",
+    body: "Use small, fast transitions (opacity plus a few pixels of Y translation or scale). Subtle motion helps people notice what changed without slowing them down.",
   },
   {
-    title: 'Controlled vs. uncontrolled',
-    body: 'Controlled state is best when other parts of the page need to react to open/close. Uncontrolled is fine for local cases where only the dialog matters.',
+    title: "Controlled vs. uncontrolled",
+    body: "Controlled state is best when other parts of the page need to react to open/close. Uncontrolled is fine for local cases where only the dialog matters.",
   },
   {
-    title: 'Close affordances',
-    body: 'Always offer a visible close button in the corner. Don’t rely only on Esc or the backdrop for pointer outside presses. Touch screen readers and accessibility users benefit from a clear, targetable control to click to close the dialog.',
+    title: "Close affordances",
+    body: "Always offer a visible close button in the corner. Don’t rely only on Esc or the backdrop for pointer outside presses. Touch screen readers and accessibility users benefit from a clear, targetable control to click to close the dialog.",
   },
   {
-    title: 'Forms inside dialogs',
-    body: 'Keep forms short; longer flows usually deserve a full page. Validate inline, keep button text specific (“Create project”), and disable destructive actions until the input is valid.',
+    title: "Forms inside dialogs",
+    body: "Keep forms short; longer flows usually deserve a full page. Validate inline, keep button text specific (“Create project”), and disable destructive actions until the input is valid.",
   },
   {
-    title: 'Content guidelines',
-    body: 'Lead with the outcome (“Rename project?”) and follow with one or two short, concrete sentences. Avoid long prose; link out for details instead.',
+    title: "Content guidelines",
+    body: "Lead with the outcome (“Rename project?”) and follow with one or two short, concrete sentences. Avoid long prose; link out for details instead.",
   },
   {
-    title: 'SSR and hydration notes',
-    body: 'Because dialogs render in a portal, make sure your portal container exists on the client.',
+    title: "SSR and hydration notes",
+    body: "Because dialogs render in a portal, make sure your portal container exists on the client.",
   },
   {
-    title: 'Mobile ergonomics',
-    body: 'Use larger touch targets and keep the close button reachable with the thumb. Avoid full-screen modals unless the task truly needs a whole screen.',
+    title: "Mobile ergonomics",
+    body: "Use larger touch targets and keep the close button reachable with the thumb. Avoid full-screen modals unless the task truly needs a whole screen.",
   },
   {
-    title: 'Theming and density',
-    body: 'Match spacing and corner radius to your system. Use a slightly denser layout than pages so the dialog feels purpose-built, not like a mini web page.',
+    title: "Theming and density",
+    body: "Match spacing and corner radius to your system. Use a slightly denser layout than pages so the dialog feels purpose-built, not like a mini web page.",
   },
   {
-    title: 'Internationalization',
-    body: 'Plan for longer text. Buttons can grow to two lines; titles should wrap gracefully. Keep destructive terms consistent across locales.',
+    title: "Internationalization",
+    body: "Plan for longer text. Buttons can grow to two lines; titles should wrap gracefully. Keep destructive terms consistent across locales.",
   },
   {
-    title: 'Performance',
-    body: 'Children are mounted lazily when the dialog opens. If the dialog can reopen often, consider the `keepMounted` prop sparingly to perform the work only once on mount to avoid re-initializing complex React trees on each open.',
+    title: "Performance",
+    body: "Children are mounted lazily when the dialog opens. If the dialog can reopen often, consider the `keepMounted` prop sparingly to perform the work only once on mount to avoid re-initializing complex React trees on each open.",
   },
   {
-    title: 'When a popover is better',
-    body: 'If the content is a small hint or a few quick actions anchored to a control, use a popover or menu instead of a dialog. Dialogs interrupt on purpose—use that sparingly.',
+    title: "When a popover is better",
+    body: "If the content is a small hint or a few quick actions anchored to a control, use a popover or menu instead of a dialog. Dialogs interrupt on purpose—use that sparingly.",
   },
   {
-    title: 'Follow-up and cleanup',
-    body: 'After a successful action, close the dialog and show confirmation in context (toast, inline message, or updated UI) so people can see the result of what they just did.',
+    title: "Follow-up and cleanup",
+    body: "After a successful action, close the dialog and show confirmation in context (toast, inline message, or updated UI) so people can see the result of what they just did.",
   },
 ];
 ```
@@ -2146,7 +2195,7 @@ This example shows how to implement the component using Tailwind CSS.
 
 ```tsx
 /* index.tsx */
-import { Dialog } from '@base-ui/react/dialog';
+import { Dialog } from "@base-ui/react/dialog";
 
 export default function ExampleUncontainedDialog() {
   return (
@@ -2172,7 +2221,7 @@ export default function ExampleUncontainedDialog() {
   );
 }
 
-function XIcon(props: React.ComponentProps<'svg'>) {
+function XIcon(props: React.ComponentProps<"svg">) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -2358,8 +2407,8 @@ This example shows how to implement the component using CSS Modules.
 
 ```tsx
 /* index.tsx */
-import { Dialog } from '@base-ui/react/dialog';
-import styles from './index.module.css';
+import { Dialog } from "@base-ui/react/dialog";
+import styles from "./index.module.css";
 
 export default function ExampleUncontainedDialog() {
   return (
@@ -2380,7 +2429,7 @@ export default function ExampleUncontainedDialog() {
   );
 }
 
-function XIcon(props: React.ComponentProps<'svg'>) {
+function XIcon(props: React.ComponentProps<"svg">) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -2427,9 +2476,9 @@ This example shows how to implement the component using Tailwind CSS.
 
 ```tsx
 /* index.tsx */
-'use client';
-import * as React from 'react';
-import { Dialog } from '@base-ui/react/dialog';
+"use client";
+import * as React from "react";
+import { Dialog } from "@base-ui/react/dialog";
 
 const demoDialog = Dialog.createHandle();
 
@@ -2447,7 +2496,9 @@ export default function DialogDetachedTriggersSimpleDemo() {
         <Dialog.Portal>
           <Dialog.Backdrop className="fixed inset-0 min-h-dvh bg-black opacity-20 transition-all duration-150 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 dark:opacity-70 supports-[-webkit-touch-callout:none]:absolute" />
           <Dialog.Popup className="fixed top-1/2 left-1/2 -mt-8 w-96 max-w-[calc(100vw-3rem)] -translate-x-1/2 -translate-y-1/2 rounded-lg bg-gray-50 p-6 text-gray-900 outline outline-1 outline-gray-200 transition-all duration-150 data-[ending-style]:scale-90 data-[ending-style]:opacity-0 data-[starting-style]:scale-90 data-[starting-style]:opacity-0 dark:outline-gray-300">
-            <Dialog.Title className="-mt-1.5 mb-1 text-lg font-medium">Notifications</Dialog.Title>
+            <Dialog.Title className="-mt-1.5 mb-1 text-lg font-medium">
+              Notifications
+            </Dialog.Title>
             <Dialog.Description className="mb-6 text-base text-gray-600">
               You are all caught up. Good job!
             </Dialog.Description>
@@ -2587,10 +2638,10 @@ This example shows how to implement the component using CSS Modules.
 
 ```tsx
 /* index.tsx */
-'use client';
-import * as React from 'react';
-import { Dialog } from '@base-ui/react/dialog';
-import styles from './index.module.css';
+"use client";
+import * as React from "react";
+import { Dialog } from "@base-ui/react/dialog";
+import styles from "./index.module.css";
 
 const demoDialog = Dialog.createHandle();
 
@@ -2692,9 +2743,9 @@ This example shows how to implement the component using Tailwind CSS.
 
 ```tsx
 /* index.tsx */
-'use client';
-import * as React from 'react';
-import { Dialog } from '@base-ui/react/dialog';
+"use client";
+import * as React from "react";
+import { Dialog } from "@base-ui/react/dialog";
 
 const demoDialog = Dialog.createHandle<number>();
 
@@ -2702,7 +2753,10 @@ export default function DialogDetachedTriggersControlledDemo() {
   const [open, setOpen] = React.useState(false);
   const [triggerId, setTriggerId] = React.useState<string | null>(null);
 
-  const handleOpenChange = (isOpen: boolean, eventDetails: Dialog.Root.ChangeEventDetails) => {
+  const handleOpenChange = (
+    isOpen: boolean,
+    eventDetails: Dialog.Root.ChangeEventDetails,
+  ) => {
     setOpen(isOpen);
     setTriggerId(eventDetails.trigger?.id ?? null);
   };
@@ -2741,7 +2795,7 @@ export default function DialogDetachedTriggersControlledDemo() {
           type="button"
           className="flex h-10 items-center justify-center rounded-md border border-gray-200 bg-gray-50 px-3.5 text-base font-medium text-gray-900 select-none hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-blue-800 active:bg-gray-100"
           onClick={() => {
-            setTriggerId('trigger-2');
+            setTriggerId("trigger-2");
             setOpen(true);
           }}
         >
@@ -2900,10 +2954,10 @@ This example shows how to implement the component using CSS Modules.
 
 ```tsx
 /* index.tsx */
-'use client';
-import * as React from 'react';
-import { Dialog } from '@base-ui/react/dialog';
-import styles from './index.module.css';
+"use client";
+import * as React from "react";
+import { Dialog } from "@base-ui/react/dialog";
+import styles from "./index.module.css";
 
 const demoDialog = Dialog.createHandle<number>();
 
@@ -2911,7 +2965,10 @@ export default function DialogDetachedTriggersControlledDemo() {
   const [open, setOpen] = React.useState(false);
   const [triggerId, setTriggerId] = React.useState<string | null>(null);
 
-  const handleOpenChange = (isOpen: boolean, eventDetails: Dialog.Root.ChangeEventDetails) => {
+  const handleOpenChange = (
+    isOpen: boolean,
+    eventDetails: Dialog.Root.ChangeEventDetails,
+  ) => {
     setOpen(isOpen);
     setTriggerId(eventDetails.trigger?.id ?? null);
   };
@@ -2919,15 +2976,30 @@ export default function DialogDetachedTriggersControlledDemo() {
   return (
     <React.Fragment>
       <div className={styles.Container}>
-        <Dialog.Trigger className={styles.Button} handle={demoDialog} id="trigger-1" payload={1}>
+        <Dialog.Trigger
+          className={styles.Button}
+          handle={demoDialog}
+          id="trigger-1"
+          payload={1}
+        >
           Open 1
         </Dialog.Trigger>
 
-        <Dialog.Trigger className={styles.Button} handle={demoDialog} id="trigger-2" payload={2}>
+        <Dialog.Trigger
+          className={styles.Button}
+          handle={demoDialog}
+          id="trigger-2"
+          payload={2}
+        >
           Open 2
         </Dialog.Trigger>
 
-        <Dialog.Trigger className={styles.Button} handle={demoDialog} id="trigger-3" payload={3}>
+        <Dialog.Trigger
+          className={styles.Button}
+          handle={demoDialog}
+          id="trigger-3"
+          payload={3}
+        >
           Open 3
         </Dialog.Trigger>
 
@@ -2935,7 +3007,7 @@ export default function DialogDetachedTriggersControlledDemo() {
           className={styles.Button}
           type="button"
           onClick={() => {
-            setTriggerId('trigger-2');
+            setTriggerId("trigger-2");
             setOpen(true);
           }}
         >
@@ -2954,7 +3026,9 @@ export default function DialogDetachedTriggersControlledDemo() {
             <Dialog.Backdrop className={styles.Backdrop} />
             <Dialog.Popup className={styles.Popup}>
               {payload !== undefined && (
-                <Dialog.Title className={styles.Title}>Dialog {payload}</Dialog.Title>
+                <Dialog.Title className={styles.Title}>
+                  Dialog {payload}
+                </Dialog.Title>
               )}
               <div className={styles.Actions}>
                 <Dialog.Close className={styles.Button}>Close</Dialog.Close>

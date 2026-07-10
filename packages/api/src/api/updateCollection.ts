@@ -2,7 +2,10 @@ import { CollectionForm } from "@portfolio/types";
 import { getSupabaseClient } from "../utils/getSupabaseClient";
 import { addPhotosToCollection } from "../utils/addPhotosToCollection";
 
-export async function updateCollection(slug: string, collection: CollectionForm) {
+export async function updateCollection(
+  slug: string,
+  collection: CollectionForm,
+) {
   const supabase = getSupabaseClient();
 
   const { data, error } = await supabase
@@ -24,7 +27,10 @@ export async function updateCollection(slug: string, collection: CollectionForm)
 
   // There might be photos to update or add
   if (collection.photoIds && collection.photoIds.length > 0) {
-    const updatedPhotos = await addPhotosToCollection(slug, collection.photoIds);
+    const updatedPhotos = await addPhotosToCollection(
+      slug,
+      collection.photoIds,
+    );
     if (updatedPhotos.error) {
       console.error("Error updating photos:", updatedPhotos.error);
       throw new Error("Error updating photos");

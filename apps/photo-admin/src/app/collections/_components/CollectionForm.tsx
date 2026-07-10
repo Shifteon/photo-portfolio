@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { Button, Form, MasonryGrid, SortableList } from "@portfolio/ui";
 import { useActionState, useState, useMemo } from "react";
@@ -15,7 +15,7 @@ interface ActionState {
 
 const initialState: ActionState = {
   success: false,
-  message: '',
+  message: "",
 };
 
 interface CollectionFormProps {
@@ -24,29 +24,38 @@ interface CollectionFormProps {
   action: (state: ActionState, payload: FormData) => Promise<ActionState>;
 }
 
-export default function CollectionForm({ photos, initialData, action }: CollectionFormProps) {
+export default function CollectionForm({
+  photos,
+  initialData,
+  action,
+}: CollectionFormProps) {
   const [state, formAction, isPending] = useActionState(action, initialState);
   const [step, setStep] = useState<1 | 2>(1);
 
   // Initialize state from initialData if available
   const [coverPhotoId, setCoverPhotoId] = useState<number[]>(
-    initialData?.coverPhoto ? [initialData.coverPhoto.id] : []
+    initialData?.coverPhoto ? [initialData.coverPhoto.id] : [],
   );
 
   const [selectedPhotos, setSelectedPhotos] = useState<Photo[]>(
-    initialData?.photos || []
+    initialData?.photos || [],
   );
 
   // Derive selected IDs for the selector component
-  const selectedPhotoIds = useMemo(() => selectedPhotos.map(p => p.id), [selectedPhotos]);
+  const selectedPhotoIds = useMemo(
+    () => selectedPhotos.map((p) => p.id),
+    [selectedPhotos],
+  );
 
   const handlePhotoSelection = (newIds: number[]) => {
     // Find photos that are newly selected
-    const addedIds = newIds.filter(id => !selectedPhotoIds.includes(id));
-    const addedPhotos = addedIds.map(id => photos.find(p => p.id === id)).filter(Boolean) as Photo[];
+    const addedIds = newIds.filter((id) => !selectedPhotoIds.includes(id));
+    const addedPhotos = addedIds
+      .map((id) => photos.find((p) => p.id === id))
+      .filter(Boolean) as Photo[];
 
     // Filter out photos that are no longer selected, preserving order of remaining ones
-    const remainingPhotos = selectedPhotos.filter(p => newIds.includes(p.id));
+    const remainingPhotos = selectedPhotos.filter((p) => newIds.includes(p.id));
 
     // Append new photos to the end
     setSelectedPhotos([...remainingPhotos, ...addedPhotos]);
@@ -57,23 +66,27 @@ export default function CollectionForm({ photos, initialData, action }: Collecti
   };
 
   const handleRemovePhoto = (id: number) => {
-    setSelectedPhotos(prev => prev.filter(p => p.id !== id));
+    setSelectedPhotos((prev) => prev.filter((p) => p.id !== id));
   };
 
   return (
     <div className="w-full">
       <div className="mb-8 flex items-center justify-between">
         <div className="flex items-center gap-2 text-sm text-on-surface-variant">
-          <span className={step === 1 ? "text-primary font-medium" : ""}>Step 1: Details</span>
+          <span className={step === 1 ? "text-primary font-medium" : ""}>
+            Step 1: Details
+          </span>
           <span>&rarr;</span>
-          <span className={step === 2 ? "text-primary font-medium" : ""}>Step 2: Photos</span>
+          <span className={step === 2 ? "text-primary font-medium" : ""}>
+            Step 2: Photos
+          </span>
         </div>
       </div>
 
       <div className="w-full h-full flex flex-col justify-center items-center mx-auto">
         <Form action={formAction} className="w-full">
           {/* Step 1: Details */}
-          <div className={step === 1 ? 'space-y-6 w-full' : 'hidden'}>
+          <div className={step === 1 ? "space-y-6 w-full" : "hidden"}>
             <div className="space-y-4 w-full">
               <Form.Field
                 name="name"
@@ -109,8 +122,13 @@ export default function CollectionForm({ photos, initialData, action }: Collecti
                 limit={1}
               />
               {/* Hidden input for cover photo */}
-              {coverPhotoId.map(id => (
-                <input key="cover-photo" type="hidden" name="coverPhotoId" value={id} />
+              {coverPhotoId.map((id) => (
+                <input
+                  key="cover-photo"
+                  type="hidden"
+                  name="coverPhotoId"
+                  value={id}
+                />
               ))}
             </div>
 
@@ -122,7 +140,7 @@ export default function CollectionForm({ photos, initialData, action }: Collecti
           </div>
 
           {/* Step 2: Photos */}
-          <div className={step === 2 ? 'space-y-6' : 'hidden'}>
+          <div className={step === 2 ? "space-y-6" : "hidden"}>
             <div className="space-y-4">
               <CollectionPhotoSelector
                 photos={photos}
@@ -141,7 +159,10 @@ export default function CollectionForm({ photos, initialData, action }: Collecti
                       <SortableList
                         items={selectedPhotos}
                         onReorder={handleReorder}
-                        renderItem={(photo, { dragHandleProps, isDragging }) => (
+                        renderItem={(
+                          photo,
+                          { dragHandleProps, isDragging },
+                        ) => (
                           <PhotoSortableItem
                             photo={photo}
                             onRemove={handleRemovePhoto}
@@ -152,9 +173,7 @@ export default function CollectionForm({ photos, initialData, action }: Collecti
                       />
                     </div>
                     <div>
-                      <MasonryGrid
-                        photos={selectedPhotos}
-                      />
+                      <MasonryGrid photos={selectedPhotos} />
                     </div>
                   </div>
                 </div>
@@ -163,21 +182,38 @@ export default function CollectionForm({ photos, initialData, action }: Collecti
 
             {/* Hidden inputs for ordered photos */}
             {selectedPhotos.map((photo) => (
-              <input key={photo.id} type="hidden" name="photoIds" value={photo.id} />
+              <input
+                key={photo.id}
+                type="hidden"
+                name="photoIds"
+                value={photo.id}
+              />
             ))}
 
             <div className="flex justify-between pt-4 border-t border-outline-variant">
-              <Button type="button" variant="secondary" onClick={() => setStep(1)}>
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => setStep(1)}
+              >
                 Back
               </Button>
               <Button type="submit" disabled={isPending}>
-                {isPending ? (initialData ? 'Updating...' : 'Creating...') : (initialData ? 'Update Collection' : 'Create Collection')}
+                {isPending
+                  ? initialData
+                    ? "Updating..."
+                    : "Creating..."
+                  : initialData
+                    ? "Update Collection"
+                    : "Create Collection"}
               </Button>
             </div>
           </div>
 
           {state.message && (
-            <p className={`mt-4 ${state.success ? 'text-green-600' : 'text-error'}`}>
+            <p
+              className={`mt-4 ${state.success ? "text-green-600" : "text-error"}`}
+            >
               {state.message}
             </p>
           )}

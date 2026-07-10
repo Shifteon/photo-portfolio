@@ -1,4 +1,8 @@
-import { S3Client, PutObjectCommand, DeleteObjectCommand } from "@aws-sdk/client-s3";
+import {
+  S3Client,
+  PutObjectCommand,
+  DeleteObjectCommand,
+} from "@aws-sdk/client-s3";
 
 const R2_ACCOUNT_ID = process.env.R2_ACCOUNT_ID;
 const R2_ACCESS_KEY_ID = process.env.R2_ACCESS_KEY_ID;
@@ -21,7 +25,11 @@ const processFileName = (fileName: string) => {
   return splitFileName[0] + Date.now() + splitFileName[1];
 };
 
-export const uploadFile = async (file: Buffer, fileName: string, contentType: string) => {
+export const uploadFile = async (
+  file: Buffer,
+  fileName: string,
+  contentType: string,
+) => {
   if (!R2_BUCKET_NAME) {
     throw new Error("R2_BUCKET_NAME environment variable is not set");
   }
@@ -44,7 +52,6 @@ export const uploadFile = async (file: Buffer, fileName: string, contentType: st
     // Fallback if public URL is not set, though typical R2 setup uses a custom domain or worker.
     // We can return the R2 standard URL if needed, but it's usually not public.
     return `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com/${R2_BUCKET_NAME}/${processedFileName}`;
-
   } catch (error) {
     console.error("Error uploading file to R2:", error);
     throw error;
@@ -65,7 +72,9 @@ export const deleteFile = async (fileName: string) => {
     await s3Client.send(command);
     return true;
   } catch (error) {
-    console.error(`Error deleting file: ${fileName}. Error: ${error instanceof Error ? error.message : 'Unkown error'}`);
+    console.error(
+      `Error deleting file: ${fileName}. Error: ${error instanceof Error ? error.message : "Unkown error"}`,
+    );
     return false;
   }
 };
@@ -74,7 +83,7 @@ export const convertStoragePathToFileName = (storagePath: string) => {
   try {
     const url = new URL(storagePath);
 
-    const pathSegments = url.pathname.split('/');
+    const pathSegments = url.pathname.split("/");
     const rawFileName = pathSegments[pathSegments.length - 1];
 
     return decodeURIComponent(rawFileName);

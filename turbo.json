@@ -18,6 +18,9 @@
     },
     "clean": {
       "cache": false
+    },
+    "check-types": {
+      "cache": true
     }
   },
   "globalEnv": ["SUPABASE_*"]

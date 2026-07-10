@@ -31,15 +31,20 @@ export default async function EditCollectionPage({ params }: PageProps) {
   const photoData = await getAllPhotos();
   const photos: Photo[] = await photoData.json();
 
-  async function updateCollectionAction(prevState: ActionState, formData: FormData): Promise<ActionState> {
-    'use server';
+  async function updateCollectionAction(
+    prevState: ActionState,
+    formData: FormData,
+  ): Promise<ActionState> {
+    "use server";
 
     const rawData = {
-      name: formData.get('name'),
-      slug: formData.get('slug'),
-      order: Number(formData.get('order')),
-      coverPhotoId: formData.get('coverPhotoId') ? Number(formData.get('coverPhotoId')) : undefined,
-      photoIds: formData.getAll('photoIds').map(Number),
+      name: formData.get("name"),
+      slug: formData.get("slug"),
+      order: Number(formData.get("order")),
+      coverPhotoId: formData.get("coverPhotoId")
+        ? Number(formData.get("coverPhotoId"))
+        : undefined,
+      photoIds: formData.getAll("photoIds").map(Number),
     };
 
     const validatedFields = CollectionFormSchema.safeParse(rawData);
@@ -47,22 +52,22 @@ export default async function EditCollectionPage({ params }: PageProps) {
     if (!validatedFields.success) {
       return {
         success: false,
-        message: 'Validation failed',
+        message: "Validation failed",
         errors: validatedFields.error.flatten().fieldErrors,
       };
     }
 
     try {
       await updateCollection(collection!.slug, validatedFields.data); // Use original slug to identify
-      revalidatePath('/collections');
+      revalidatePath("/collections");
       return {
         success: true,
-        message: 'Collection updated successfully',
+        message: "Collection updated successfully",
       };
     } catch (error) {
       return {
         success: false,
-        message: 'Failed to update collection',
+        message: "Failed to update collection",
       };
     }
   }
@@ -70,7 +75,11 @@ export default async function EditCollectionPage({ params }: PageProps) {
   return (
     <div className="max-w-4xl mx-auto">
       <h1 className="text-2xl font-bold mb-8">Edit Collection</h1>
-      <CollectionForm photos={photos} initialData={collection} action={updateCollectionAction} />
+      <CollectionForm
+        photos={photos}
+        initialData={collection}
+        action={updateCollectionAction}
+      />
     </div>
   );
 }

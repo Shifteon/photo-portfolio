@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import React from 'react';
+import React from "react";
 
 export interface NavigationRailItemProps {
   icon: React.ReactNode;
@@ -15,7 +15,7 @@ export const NavigationRailItem = ({
   label,
   active = false,
   onClick,
-  className = '',
+  className = "",
 }: NavigationRailItemProps) => {
   return (
     <button
@@ -25,9 +25,10 @@ export const NavigationRailItem = ({
       <div
         className={`
           flex items-center justify-center w-14 h-8 rounded-full transition-colors duration-200
-          ${active
-            ? 'bg-secondary-container text-on-secondary-container'
-            : 'text-on-surface-variant group-hover:bg-surface-container-high'
+          ${
+            active
+              ? "bg-secondary-container text-on-secondary-container"
+              : "text-on-surface-variant group-hover:bg-surface-container-high"
           }
         `}
       >
@@ -36,7 +37,7 @@ export const NavigationRailItem = ({
       <span
         className={`
           text-xs font-medium truncate w-full text-center transition-colors duration-200
-          ${active ? 'text-on-surface' : 'text-on-surface-variant'}
+          ${active ? "text-on-surface" : "text-on-surface-variant"}
         `}
       >
         {label}

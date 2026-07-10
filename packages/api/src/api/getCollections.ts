@@ -1,17 +1,23 @@
-import { Collection, CollectionSchema, CollectionTransformer } from "@portfolio/types";
+import {
+  Collection,
+  CollectionSchema,
+  CollectionTransformer,
+} from "@portfolio/types";
 import { getSupabaseClient } from "../utils/getSupabaseClient";
 import { NextRequest, NextResponse } from "next/server";
 
 /**
  * GET /api/collections
- * @param req 
+ * @param req
  * @returns collectionsData
  */
 export default async function getCollections(req?: NextRequest) {
   try {
     const supabase = getSupabaseClient();
-    const { data: collectionsData, error } = await supabase.from('collections')
-      .select(`
+    const { data: collectionsData, error } = await supabase
+      .from("collections")
+      .select(
+        `
         name,
         slug,
         order,
@@ -24,17 +30,25 @@ export default async function getCollections(req?: NextRequest) {
           height,
           aspect_ratio
         )
-      `)
-      .order('order', { ascending: true });
+      `,
+      )
+      .order("order", { ascending: true });
 
     if (error) {
-      return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+      return NextResponse.json(
+        { error: "Internal Server Error" },
+        { status: 500 },
+      );
     }
 
-    const collections: Collection[] = CollectionTransformer.array().parse(collectionsData);
+    const collections: Collection[] =
+      CollectionTransformer.array().parse(collectionsData);
     return NextResponse.json(collections);
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json(
+      { error: "Internal Server Error" },
+      { status: 500 },
+    );
   }
-};  
+}

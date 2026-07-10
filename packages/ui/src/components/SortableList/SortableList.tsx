@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import React, { useId } from 'react';
+import React, { useId } from "react";
 import {
   DndContext,
   closestCenter,
@@ -9,14 +9,14 @@ import {
   useSensor,
   useSensors,
   DragEndEvent,
-} from '@dnd-kit/core';
+} from "@dnd-kit/core";
 import {
   arrayMove,
   SortableContext,
   sortableKeyboardCoordinates,
   verticalListSortingStrategy,
-} from '@dnd-kit/sortable';
-import { SortableItem } from './SortableItem';
+} from "@dnd-kit/sortable";
+import { SortableItem } from "./SortableItem";
 
 interface BaseItem {
   id: string | number;
@@ -27,7 +27,7 @@ interface SortableListProps<T extends BaseItem> {
   onReorder: (items: T[]) => void;
   renderItem: (
     item: T,
-    args: { dragHandleProps: any; isDragging: boolean }
+    args: { dragHandleProps: any; isDragging: boolean },
   ) => React.ReactNode;
 }
 
@@ -41,7 +41,7 @@ export function SortableList<T extends BaseItem>({
     useSensor(PointerSensor),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
-    })
+    }),
   );
 
   function handleDragEnd(event: DragEndEvent) {

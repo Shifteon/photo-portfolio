@@ -33,10 +33,12 @@ export const PhotoTransformer = PhotoDbSchema.transform((photo) => ({
   order: photo.photo_order,
 }));
 
-const allowedFileTypes = ['image/jpg', 'image/jpeg'];
-const PhotoFileSchema = z.instanceof(File).refine((val) => val.size > 0 && allowedFileTypes.includes(val.type), {
-  message: "File must not be empty and must be a jpg or a jpeg"
-});
+const allowedFileTypes = ["image/jpg", "image/jpeg"];
+const PhotoFileSchema = z
+  .instanceof(File)
+  .refine((val) => val.size > 0 && allowedFileTypes.includes(val.type), {
+    message: "File must not be empty and must be a jpg or a jpeg",
+  });
 
 export const PhotoFormSchema = z.object({
   title: z.string(),

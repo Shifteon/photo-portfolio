@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { NavigationRail, NavigationRailItem } from '@portfolio/ui';
-import { Home, Image, Library } from 'lucide-react';
-import { usePathname, useRouter } from 'next/navigation';
+import { NavigationRail, NavigationRailItem } from "@portfolio/ui";
+import { Home, Image, Library } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
 
 export function AdminSideNav() {
   const pathname = usePathname();
@@ -13,20 +13,20 @@ export function AdminSideNav() {
       <NavigationRailItem
         icon={<Home />}
         label="Home"
-        active={pathname === '/'}
-        onClick={() => router.push('/')}
+        active={pathname === "/"}
+        onClick={() => router.push("/")}
       />
       <NavigationRailItem
         icon={<Image />}
         label="Photos"
-        active={pathname.startsWith('/photos')}
-        onClick={() => router.push('/photos')}
+        active={pathname.startsWith("/photos")}
+        onClick={() => router.push("/photos")}
       />
       <NavigationRailItem
         icon={<Library />}
         label="Collections"
-        active={pathname.startsWith('/collections')}
-        onClick={() => router.push('/collections')}
+        active={pathname.startsWith("/collections")}
+        onClick={() => router.push("/collections")}
       />
     </NavigationRail>
   );

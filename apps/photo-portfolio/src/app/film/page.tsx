@@ -80,10 +80,7 @@ export default function FilmPage() {
       <div className=" w-full">
         <div className="w-[80%] m-auto">
           {[1, 2, 3].map((num) => (
-            <div
-              className="w-full p-4 flex"
-              key={num}
-            >
+            <div className="w-full p-4 flex" key={num}>
               <KodakGoldBox />
               <KodakGoldStrip />
             </div>

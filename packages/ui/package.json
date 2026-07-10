@@ -6,7 +6,8 @@
   "main": "index.ts",
   "types": "index.ts",
   "scripts": {
-    "clean": "echo \"Nothing to clean in ui\""
+    "clean": "echo \"Nothing to clean in ui\"",
+    "check-types": "tsc --noEmit"
   },
   "dependencies": {
     "@base-ui-components/react": "1.0.0-beta.7",

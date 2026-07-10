@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { Photo } from "@portfolio/types";
 import { InteractivePhotoGrid, Dialog, Form } from "@portfolio/ui";
@@ -17,7 +17,7 @@ export function CollectionPhotoSelector({
   label,
   selectedIds,
   onSelectionChange,
-  limit = undefined
+  limit = undefined,
 }: CollectionPhotoSelectorProps) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -26,12 +26,15 @@ export function CollectionPhotoSelector({
       <div className="flex justify-between items-center bg-surface-container p-4 rounded-lg border border-outline-variant">
         <div>
           <h3 className="text-lg font-medium text-on-surface">{label}</h3>
-          <p className="text-sm text-on-surface-variant">{selectedIds.length} photo{selectedIds.length !== 1 ? 's' : ''} selected</p>
+          <p className="text-sm text-on-surface-variant">
+            {selectedIds.length} photo{selectedIds.length !== 1 ? "s" : ""}{" "}
+            selected
+          </p>
         </div>
 
         <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
           <Dialog.Trigger>
-            {limit === 1 ? 'Select Photo' : 'Select Photos'}
+            {limit === 1 ? "Select Photo" : "Select Photos"}
           </Dialog.Trigger>
           <Dialog.Portal>
             <Dialog.Backdrop />
@@ -52,9 +55,7 @@ export function CollectionPhotoSelector({
                 </div>
 
                 <div className="p-4 flex justify-end shrink-0">
-                  <Dialog.Close>
-                    Done
-                  </Dialog.Close>
+                  <Dialog.Close>Done</Dialog.Close>
                 </div>
               </Dialog.Popup>
             </Dialog.Viewport>

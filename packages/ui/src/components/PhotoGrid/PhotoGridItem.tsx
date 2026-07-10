@@ -18,13 +18,15 @@ export function PhotoGridItem({
 }: PhotoGridItemProps) {
   return (
     <div
-      className={`break-inside-avoid relative mb-4 ${onClick ? "cursor-pointer" : ""
-        } ${className}`}
+      className={`break-inside-avoid relative mb-4 ${
+        onClick ? "cursor-pointer" : ""
+      } ${className}`}
       {...(onClick ? { onClick: () => onClick(photo) } : {})}
     >
       <div
-        className={`relative overflow-hidden ${selected ? "ring-4 ring-primary" : ""
-          }`}
+        className={`relative overflow-hidden ${
+          selected ? "ring-4 ring-primary" : ""
+        }`}
       >
         <Image
           src={photo.storagePath}

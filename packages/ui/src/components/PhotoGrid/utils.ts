@@ -9,7 +9,10 @@ function isNullish(value: any): value is null | undefined {
  * It simulates filling columns to keep heights balanced, then flattens them
  * so that they appear in the correct visual order when using CSS columns.
  */
-export function sortPhotosForMasonry(photos: Photo[], targetColumns: number): Photo[] {
+export function sortPhotosForMasonry(
+  photos: Photo[],
+  targetColumns: number,
+): Photo[] {
   // 1. Sort by order if present
   const sortedPhotos = [...photos].sort((a, b) => {
     if (!isNullish(a.order) && !isNullish(b.order)) {

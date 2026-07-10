@@ -1,1 +1,1 @@
-export * from './photoService';
+export * from "./photoService";

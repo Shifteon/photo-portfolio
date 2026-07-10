@@ -10,11 +10,11 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'assets.photosbybenwyatt.com',
-        port: '',
-        pathname: '/**',
-        search: '',
+        protocol: "https",
+        hostname: "assets.photosbybenwyatt.com",
+        port: "",
+        pathname: "/**",
+        search: "",
       },
     ],
   },

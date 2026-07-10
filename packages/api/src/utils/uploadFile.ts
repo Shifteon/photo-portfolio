@@ -15,7 +15,11 @@ const s3Client = new S3Client({
   },
 });
 
-export const uploadFile = async (file: Buffer, fileName: string, contentType: string) => {
+export const uploadFile = async (
+  file: Buffer,
+  fileName: string,
+  contentType: string,
+) => {
   if (!R2_BUCKET_NAME) {
     throw new Error("R2_BUCKET_NAME environment variable is not set");
   }
@@ -36,7 +40,6 @@ export const uploadFile = async (file: Buffer, fileName: string, contentType: st
     // Fallback if public URL is not set, though typical R2 setup uses a custom domain or worker.
     // We can return the R2 standard URL if needed, but it's usually not public.
     return `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com/${R2_BUCKET_NAME}/${fileName}`;
-
   } catch (error) {
     console.error("Error uploading file to R2:", error);
     throw error;

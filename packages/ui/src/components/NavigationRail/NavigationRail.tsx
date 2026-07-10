@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 export interface NavigationRailProps {
   children: React.ReactNode;
@@ -9,7 +9,7 @@ export interface NavigationRailProps {
 
 export const NavigationRail = ({
   children,
-  className = '',
+  className = "",
   header,
   footer,
 }: NavigationRailProps) => {

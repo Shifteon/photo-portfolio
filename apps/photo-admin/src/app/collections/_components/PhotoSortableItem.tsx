@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { Photo } from "@portfolio/types";
 import { GripVertical, X } from "lucide-react";
@@ -19,8 +19,9 @@ export function PhotoSortableItem({
 }: PhotoSortableItemProps) {
   return (
     <div
-      className={`flex items-center gap-4 p-2 bg-surface border border-outline-variant rounded-lg group ${isDragging ? 'opacity-50 border-primary' : ''
-        }`}
+      className={`flex items-center gap-4 p-2 bg-surface border border-outline-variant rounded-lg group ${
+        isDragging ? "opacity-50 border-primary" : ""
+      }`}
     >
       <div className="relative w-[60px] h-[60px] rounded-md overflow-hidden bg-surface-variant">
         <Image
