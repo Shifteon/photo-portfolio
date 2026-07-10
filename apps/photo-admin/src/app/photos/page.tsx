@@ -1,20 +1,25 @@
-import Link from "next/link";
 import { getAllPhotos } from "@portfolio/api";
 import { Photo } from "@portfolio/types";
 import PhotoGrid from "./components/photoGrid";
+import { Button } from "@portfolio/ui";
 
 export default async function PhotosPage() {
   const photoData = await getAllPhotos();
   const photos: Photo[] = await photoData.json();
 
   return (
-    <>
-      <Link href="/photos/upload">Upload Photo</Link>
-      {!photos || photos.length === 0 ? (
-        <p>No photos found</p>
-      ) : (
-        <PhotoGrid photos={photos} />
-      )}
-    </>
+    <div className="flex flex-col gap-5 p-4">
+      <div className="flex justify-between">
+        <h1 className="text-4xl">Photos</h1>
+        <Button href="/photos/upload">Upload Photo</Button>
+      </div>
+      <div className="w-[95%] self-center">
+        {!photos || photos.length === 0 ? (
+          <p>No photos found</p>
+        ) : (
+          <PhotoGrid photos={photos} />
+        )}
+      </div>
+    </div>
   );
 }

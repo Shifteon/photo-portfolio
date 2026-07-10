@@ -1,6 +1,7 @@
 import { getCollection } from "@portfolio/api";
 import { PhotoGrid } from "@portfolio/ui";
 import { Collection, Photo } from "@portfolio/types";
+import HomePhotoGrid from "./_components/HomePhotoGrid";
 
 export const revalidate = 60; // Revalidate every minute
 
@@ -48,7 +49,7 @@ export default async function Home() {
               <p>Error fetching photos</p>
             </div>
           ) : photos.length > 0 ? (
-            <PhotoGrid photos={photos} targetColumns={3} />
+            <HomePhotoGrid photos={photos} />
           ) : (
             <div className="text-center py-20 text-on-surface-variant">
               <p className="text-lg">No photos found.</p>

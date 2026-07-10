@@ -71,7 +71,7 @@ export default function CollectionForm({ photos, initialData, action }: Collecti
       </div>
 
       <div className="w-full h-full flex flex-col justify-center items-center mx-auto">
-        <Form action={formAction}>
+        <Form action={formAction} className="w-full">
           {/* Step 1: Details */}
           <div className={step === 1 ? 'space-y-6 w-full' : 'hidden'}>
             <div className="space-y-4 w-full">

@@ -56,6 +56,7 @@ export default async function PhotoPage({
             alt={photo.title + " full photo"}
             width={photo.width}
             height={photo.height}
+            className="invert contrast-110 brightness-90 hover:invert-0 tranistion-filter duration-700 ease-out hover:brightness-100 hover:contrast-100"
           />
         </div>
         <div className="h-fit mt-auto">
