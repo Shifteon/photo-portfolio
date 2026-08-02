@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "50mb",
     },
   },
+  transpilePackages: ["@portfolio/ui"],
   images: {
     remotePatterns: [
       {

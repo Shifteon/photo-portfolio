@@ -2,13 +2,7 @@
 
 import { Field } from "@base-ui-components/react/field";
 
-export type InputType =
-  | "text"
-  | "number"
-  | "email"
-  | "password"
-  | "file"
-  | "hidden";
+export type InputType = React.HTMLInputTypeAttribute | "textArea";
 
 export interface InputFieldProps {
   name: string;
@@ -20,6 +14,10 @@ export interface InputFieldProps {
   error?: string;
   required?: boolean;
   disabled?: boolean;
+  onValueChange?: (
+    value: string,
+    eventDetails: Field.Control.ChangeEventDetails,
+  ) => void;
 }
 
 export default function InputField({
@@ -32,6 +30,7 @@ export default function InputField({
   error,
   required,
   disabled,
+  onValueChange,
 }: InputFieldProps) {
   if (type === "hidden") {
     return (
@@ -47,31 +46,48 @@ export default function InputField({
     );
   }
 
+  const controlClassName =
+    "w-full bg-transparent border border-outline rounded-[4px] px-4 py-3 text-surface-on placeholder:text-surface-on-variant/50 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors data-[invalid]:border-error data-[invalid]:text-error";
+
   return (
     <Field.Root
-      className="flex flex-col gap-1 w-full data-[disabled]:opacity-50"
+      className="flex w-full flex-col gap-1 data-[disabled]:opacity-50"
       disabled={disabled}
     >
       {label && (
-        <Field.Label className="text-sm font-medium text-surface-on-variant mb-1 ml-1">
+        <Field.Label className="text-surface-on-variant mb-1 ml-1 text-sm font-medium">
           {label}
         </Field.Label>
       )}
-      <Field.Control
-        type={type}
-        name={name}
-        value={value}
-        defaultValue={defaultValue}
-        required={required}
-        className="w-full bg-transparent border border-outline rounded-[4px] px-4 py-3 text-surface-on placeholder:text-surface-on-variant/50 focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors data-[invalid]:border-error data-[invalid]:text-error"
-      />
+      {type === "textArea" ? (
+        <Field.Control
+          type={type}
+          name={name}
+          value={value}
+          defaultValue={defaultValue}
+          required={required}
+          className={controlClassName}
+          render={<textarea />}
+          onValueChange={onValueChange}
+        />
+      ) : (
+        <Field.Control
+          type={type}
+          name={name}
+          value={value}
+          defaultValue={defaultValue}
+          required={required}
+          className={controlClassName}
+          onValueChange={onValueChange}
+        />
+      )}
       {description && (
-        <Field.Description className="text-xs text-surface-on-variant ml-4">
+        <Field.Description className="text-surface-on-variant ml-4 text-xs">
           {description}
         </Field.Description>
       )}
       {error && (
-        <Field.Error className="text-xs text-error ml-4 mt-1">
+        <Field.Error className="mt-1 ml-4 text-xs text-error">
           {error}
         </Field.Error>
       )}

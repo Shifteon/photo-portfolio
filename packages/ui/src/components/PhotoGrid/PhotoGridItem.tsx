@@ -18,7 +18,7 @@ export function PhotoGridItem({
 }: PhotoGridItemProps) {
   return (
     <div
-      className={`break-inside-avoid relative mb-4 ${
+      className={`relative mb-4 break-inside-avoid ${
         onClick ? "cursor-pointer" : ""
       } ${className}`}
       {...(onClick ? { onClick: () => onClick(photo) } : {})}
@@ -33,7 +33,7 @@ export function PhotoGridItem({
           alt={photo.title}
           width={photo.width || 800} // fallback width if null
           height={photo.height || 600} // fallback height if null
-          className="w-full h-auto object-contain bg-gray-100 block"
+          className="block h-auto w-full bg-gray-100 object-contain"
           sizes={sizes}
         />
       </div>

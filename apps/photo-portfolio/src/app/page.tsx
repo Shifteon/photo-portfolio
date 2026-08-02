@@ -35,12 +35,12 @@ export default async function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-on-background flex flex-col">
+    <div className="flex min-h-screen flex-col bg-background text-on-background">
       <header>
         <div className="border-b border-on-surface-variant">
-          <h1 className="text-4xl md:text-6xl p-1 pb-0">
+          <h1 className="p-1 pb-0 text-4xl md:text-6xl">
             Benjamin Wyatt
-            <span className="text-2xl text-on-surface-variant ml-1">
+            <span className="ml-1 text-2xl text-on-surface-variant">
               {" "}
               Photography
             </span>
@@ -48,16 +48,16 @@ export default async function Home() {
         </div>
       </header>
 
-      <main className="flex-1 flex flex-col items-center w-full">
+      <main className="flex w-full flex-1 flex-col items-center">
         <div className="w-full max-w-[1600px] p-2">
           {error ? (
-            <div className="text-center py-20 text-error">
+            <div className="py-20 text-center text-error">
               <p>Error fetching photos</p>
             </div>
           ) : photos.length > 0 ? (
             <HomePhotoGrid photos={photos} />
           ) : (
-            <div className="text-center py-20 text-on-surface-variant">
+            <div className="py-20 text-center text-on-surface-variant">
               <p className="text-lg">No photos found.</p>
             </div>
           )}

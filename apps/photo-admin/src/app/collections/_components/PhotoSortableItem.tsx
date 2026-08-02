@@ -19,22 +19,22 @@ export function PhotoSortableItem({
 }: PhotoSortableItemProps) {
   return (
     <div
-      className={`flex items-center gap-4 p-2 bg-surface border border-outline-variant rounded-lg group ${
-        isDragging ? "opacity-50 border-primary" : ""
+      className={`group flex items-center gap-4 rounded-lg border border-outline-variant bg-surface p-2 ${
+        isDragging ? "border-primary opacity-50" : ""
       }`}
     >
-      <div className="relative w-[60px] h-[60px] rounded-md overflow-hidden bg-surface-variant">
+      <div className="relative h-[60px] w-[60px] overflow-hidden rounded-md bg-surface-variant">
         <Image
           src={photo.thumbnailPath}
           alt={photo.title}
           width={80}
           height={80}
-          className="object-cover rounded-md overflow-hidden w-[60px] h-[60px]"
+          className="h-[60px] w-[60px] overflow-hidden rounded-md object-cover"
         />
       </div>
 
-      <div className="flex-1 min-w-0">
-        <p className="text-sm font-medium text-on-surface truncate">
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-sm font-medium text-on-surface">
           {photo.title}
         </p>
       </div>
@@ -42,16 +42,16 @@ export function PhotoSortableItem({
       <button
         type="button"
         onClick={() => onRemove(photo.id)}
-        className="p-2 text-on-surface-variant hover:text-error hover:bg-error/10 rounded-full transition-colors cursor-pointer"
+        className="cursor-pointer rounded-full p-2 text-on-surface-variant transition-colors hover:bg-error/10 hover:text-error"
       >
-        <X className="w-5 h-5" />
+        <X className="h-5 w-5" />
       </button>
 
       <div
         {...dragHandleProps}
-        className="p-2 cursor-grab active:cursor-grabbing text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 rounded-lg transition-colors touch-none"
+        className="cursor-grab touch-none rounded-lg p-2 text-on-surface-variant transition-colors hover:bg-surface-variant/50 hover:text-on-surface active:cursor-grabbing"
       >
-        <GripVertical className="w-5 h-5" />
+        <GripVertical className="h-5 w-5" />
       </div>
     </div>
   );

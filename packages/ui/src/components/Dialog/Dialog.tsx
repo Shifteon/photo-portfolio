@@ -17,7 +17,7 @@ function Trigger({
     <BaseDialog.Trigger
       className={cn(
         "cursor-pointer",
-        "bg-primary text-on-primary px-4 py-2 rounded-full hover:brightness-90 transition-all font-medium text-sm",
+        "rounded-full bg-primary px-4 py-2 text-sm font-medium text-on-primary transition-all hover:brightness-90",
         className,
       )}
       {...props}
@@ -74,7 +74,7 @@ const Popup = forwardRef(function Popup(
       ref={ref}
       className={cn(
         "relative w-full rounded-[28px] bg-surface-container-high p-6 shadow-xl transition-all duration-300",
-        "w-full h-[90vh] flex flex-col p-0 overflow-hidden",
+        "flex h-[90vh] w-full flex-col overflow-hidden p-0",
         "text-on-surface",
         "data-[starting-style]:scale-90 data-[starting-style]:opacity-0",
         "data-[ending-style]:scale-90 data-[ending-style]:opacity-0",
@@ -92,7 +92,7 @@ function Title({
   return (
     <BaseDialog.Title
       className={cn(
-        "text-2xl font-normal leading-8 mb-4 text-on-surface",
+        "mb-4 text-2xl leading-8 font-normal text-on-surface",
         className,
       )}
       {...props}
@@ -106,7 +106,7 @@ function Description({
 }: ComponentProps<typeof BaseDialog.Description> & { className?: string }) {
   return (
     <BaseDialog.Description
-      className={cn("text-base text-on-surface-variant mb-6", className)}
+      className={cn("mb-6 text-base text-on-surface-variant", className)}
       {...props}
     />
   );
@@ -119,7 +119,7 @@ function Close({
   return (
     <BaseDialog.Close
       className={cn(
-        "cursor-pointer text-primary hover:bg-primary/10 rounded-full transition-colors p-2 pl-4 pr-4",
+        "cursor-pointer rounded-full p-2 pr-4 pl-4 text-primary transition-colors hover:bg-primary/10",
         className,
       )}
       {...props}

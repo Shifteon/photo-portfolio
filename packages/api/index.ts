@@ -7,3 +7,5 @@ export * from "./src/utils/createCollection";
 export { default as getCollections } from "./src/api/getCollections";
 export { default as getCollection } from "./src/api/getCollection";
 export * from "./src/api/updateCollection";
+export * from "./src/utils/objectKeyTransforms";
+export * from "./src/services/poemService/poemService";

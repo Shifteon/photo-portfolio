@@ -1,7 +1,12 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 @import "@portfolio/ui/src/styles/themes.css";
-@source '../../node_modules/@portfolio/ui/**/*.{js,ts,jsx,tsx,mdx}';
-@source '../../src/**/*.{js,ts,jsx,tsx,mdx}';
+@source './src/**/*.{js,ts,jsx,tsx,mdx}';
+@source '../../../../packages/ui/src/**/*.{js,ts,jsx,tsx,mdx}';
+
+@theme {
+  --font-garamond: var(--font-garamond), Garamond, Baskerville, "Baskerville Old Face", Hoefler Text, "Times New Roman", serif;
+}
 
 :root {
   --background: var(--color-surface);

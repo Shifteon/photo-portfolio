@@ -1,6 +1,7 @@
 @import "tailwindcss";
-@source '../**/*.{js,ts,jsx,tsx,mdx}';
-@source '../../node_modules/@portfolio/ui/**/*.{js,ts,jsx,tsx,mdx}';
+@plugin "@tailwindcss/typography";
+@source './src/**/*.{js,ts,jsx,tsx,mdx}';
+@source '../../packages/ui/src/**/*.{js,ts,jsx,tsx,mdx}';
 
 :root {
   /* Material 3 Color System - Light Theme */
@@ -144,6 +145,7 @@
 
   --color-shadow: var(--shadow);
   --color-scrim: var(--scrim);
+  --font-garamond: var(--font-garamond), Garamond, Baskerville, "Baskerville Old Face", Hoefler Text, "Times New Roman", serif;
 }
 
 html,

@@ -73,21 +73,21 @@ export default function CollectionForm({
     <div className="w-full">
       <div className="mb-8 flex items-center justify-between">
         <div className="flex items-center gap-2 text-sm text-on-surface-variant">
-          <span className={step === 1 ? "text-primary font-medium" : ""}>
+          <span className={step === 1 ? "font-medium text-primary" : ""}>
             Step 1: Details
           </span>
           <span>&rarr;</span>
-          <span className={step === 2 ? "text-primary font-medium" : ""}>
+          <span className={step === 2 ? "font-medium text-primary" : ""}>
             Step 2: Photos
           </span>
         </div>
       </div>
 
-      <div className="w-full h-full flex flex-col justify-center items-center mx-auto">
+      <div className="mx-auto flex h-full w-full flex-col items-center justify-center">
         <Form action={formAction} className="w-full">
           {/* Step 1: Details */}
-          <div className={step === 1 ? "space-y-6 w-full" : "hidden"}>
-            <div className="space-y-4 w-full">
+          <div className={step === 1 ? "w-full space-y-6" : "hidden"}>
+            <div className="w-full space-y-4">
               <Form.Field
                 name="name"
                 label="Name"
@@ -113,7 +113,7 @@ export default function CollectionForm({
               />
             </div>
 
-            <div className="pt-4 w-full">
+            <div className="w-full pt-4">
               <CollectionPhotoSelector
                 photos={photos}
                 label="Cover Photo"
@@ -151,10 +151,10 @@ export default function CollectionForm({
 
               {selectedPhotos.length > 0 && (
                 <div className="mt-4 w-full">
-                  <h3 className="text-sm font-medium text-on-surface mb-2">
+                  <h3 className="mb-2 text-sm font-medium text-on-surface">
                     Selected Photos ({selectedPhotos.length})
                   </h3>
-                  <div className="grid grid-cols-[1fr_2fr] gap-4 w-full">
+                  <div className="grid w-full grid-cols-[1fr_2fr] gap-4">
                     <div>
                       <SortableList
                         items={selectedPhotos}
@@ -190,7 +190,7 @@ export default function CollectionForm({
               />
             ))}
 
-            <div className="flex justify-between pt-4 border-t border-outline-variant">
+            <div className="flex justify-between border-t border-outline-variant pt-4">
               <Button
                 type="button"
                 variant="secondary"

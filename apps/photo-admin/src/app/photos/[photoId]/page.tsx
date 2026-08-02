@@ -30,7 +30,7 @@ export default async function PhotoPage({
 
   return (
     <div className="flex flex-col p-6 pt-2">
-      <div className="flex justify-between gap-5 w-full mb-5">
+      <div className="mb-5 flex w-full justify-between gap-5">
         <h1 className="text-4xl">{photo.title}</h1>
         <div className="flex gap-2">
           <Button
@@ -49,17 +49,17 @@ export default async function PhotoPage({
           </Button>
         </div>
       </div>
-      <div className="w-[75%] self-center flex align-bottom gap-2">
+      <div className="flex w-[75%] gap-2 self-center align-bottom">
         <div>
           <Image
             src={photo.storagePath}
             alt={photo.title + " full photo"}
             width={photo.width}
             height={photo.height}
-            className="invert contrast-110 brightness-90 hover:invert-0 tranistion-filter duration-700 ease-out hover:brightness-100 hover:contrast-100"
+            className="tranistion-filter brightness-90 contrast-110 invert duration-700 ease-out hover:brightness-100 hover:contrast-100 hover:invert-0"
           />
         </div>
-        <div className="h-fit mt-auto">
+        <div className="mt-auto h-fit">
           <p className="italic">Thumbnail</p>
           <Image
             src={photo.thumbnailPath}

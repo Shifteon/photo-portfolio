@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, EB_Garamond } from "next/font/google";
 import "./globals.css";
 import { AdminSideNav } from "./components/AdminSideNav";
 
@@ -10,6 +10,11 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const ebGaramond = EB_Garamond({
+  variable: "--font-garamond",
   subsets: ["latin"],
 });
 
@@ -26,10 +31,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} flex h-screen bg-surface-container text-on-surface`}
+        className={`${geistSans.variable} ${geistMono.variable} ${ebGaramond.variable} flex h-screen bg-surface-container text-on-surface`}
       >
         <AdminSideNav />
-        <main className="flex-1 overflow-auto p-4 bg-background text-on-background rounded-l-4xl">
+        <main className="flex-1 overflow-auto rounded-l-4xl bg-background p-4 text-on-background">
           {children}
         </main>
       </body>

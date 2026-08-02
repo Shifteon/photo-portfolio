@@ -1,0 +1,5 @@
+{
+  "plugins": ["prettier-plugin-tailwindcss"],
+  "tailwindFunctions": ["cn", "clsx"],
+  "tailwindStylesheet": "./apps/photo-admin/src/app/globals.css"
+}

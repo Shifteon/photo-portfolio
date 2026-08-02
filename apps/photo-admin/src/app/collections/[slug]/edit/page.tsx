@@ -73,8 +73,8 @@ export default async function EditCollectionPage({ params }: PageProps) {
   }
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <h1 className="text-2xl font-bold mb-8">Edit Collection</h1>
+    <div className="mx-auto max-w-4xl">
+      <h1 className="mb-8 text-2xl font-bold">Edit Collection</h1>
       <CollectionForm
         photos={photos}
         initialData={collection}

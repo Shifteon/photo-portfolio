@@ -15,7 +15,7 @@ export default function PhotoGrid({ photos }: PhotoGridProps) {
   return (
     <div>
       {selectedPhotoIds.length ? (
-        <Toolbar.Root className="flex justify-end gap-2 sticky top-0 self-start justify-self-center z-100 pb-4 rounded-lg p-3 mb-4 mt-4 w-[95%] bg-surface-container">
+        <Toolbar.Root className="sticky top-0 z-100 mt-4 mb-4 flex w-[95%] justify-end gap-2 self-start justify-self-center rounded-lg bg-surface-container p-3 pb-4">
           {selectedPhotoIds.length === 1 ? (
             <>
               <Button href={`photos/${selectedPhotoIds[0]}/edit`}>

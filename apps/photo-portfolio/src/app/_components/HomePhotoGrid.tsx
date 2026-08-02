@@ -97,10 +97,10 @@ function PhotoDialog({ open, onOpenChange, photo }: PhotoDialogProps) {
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Portal className="fixed inset-0 w-full h-full flex justify-center items-center">
-        <Dialog.Backdrop className="fixed inset-0 min-h-dvh bg-black opacity-70 transition-opacity duration-500 data-starting-style:opacity-0 data-ending-style:opacity-0" />
+      <Dialog.Portal className="fixed inset-0 flex h-full w-full items-center justify-center">
+        <Dialog.Backdrop className="fixed inset-0 min-h-dvh bg-black opacity-70 transition-opacity duration-500 data-ending-style:opacity-0 data-starting-style:opacity-0" />
         <Dialog.Popup
-          className="fixed w-full h-full max-w-[95vw] max-h-[95vh] z-100 flex justify-center flex-col bg-transparent border-none outline-none scale-100 transition-[scale] duration-200 ease-out data-befor"
+          className="data-befor fixed z-100 flex h-full max-h-[95vh] w-full max-w-[95vw] scale-100 flex-col justify-center border-none bg-transparent transition-[scale] duration-200 ease-out outline-none"
           onClick={() => onOpenChange(false)}
         >
           {photo ? (
@@ -109,11 +109,11 @@ function PhotoDialog({ open, onOpenChange, photo }: PhotoDialogProps) {
                 src={photo.storagePath}
                 alt={photo.title}
                 fill
-                className="h-full w-full z-101 self-center object-contain"
+                className="z-101 h-full w-full self-center object-contain"
                 quality={100}
               />
               {showSpinner ? (
-                <div className="w-[100px] h-[100px] self-center">
+                <div className="h-[100px] w-[100px] self-center">
                   <Loader />
                 </div>
               ) : null}

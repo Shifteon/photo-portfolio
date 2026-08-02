@@ -19,20 +19,20 @@ export function CollectionCard({ collection }: CollectionCardProps) {
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         ) : (
-          <div className="flex items-center justify-center w-full h-full text-on-surface-variant">
+          <div className="flex h-full w-full items-center justify-center text-on-surface-variant">
             No Cover Photo
           </div>
         )}
       </div>
 
-      <div className="flex flex-col gap-2 pl-2 m-0">
+      <div className="m-0 flex flex-col gap-2 pl-2">
         <h3 className="text-xl text-on-surface">{collection.name}</h3>
         <p className="text-body-small text-on-surface-variant">
           {/* We could add photo count or description here later */}
         </p>
       </div>
 
-      <div className="flex gap-2 mt-auto p-2 w-[80%] self-end">
+      <div className="mt-auto flex w-[80%] gap-2 self-end p-2">
         <Button
           href={`/collections/${collection.slug}`}
           variant="outline"

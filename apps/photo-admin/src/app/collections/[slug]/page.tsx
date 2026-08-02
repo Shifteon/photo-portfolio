@@ -24,7 +24,7 @@ export default async function CollectionPage({
   const collection = collectioParseResult.data;
 
   return (
-    <div className="flex flex-col p-6 pt-2 gap-2">
+    <div className="flex flex-col gap-2 p-6 pt-2">
       <div className="flex justify-between">
         <h1 className="text-4xl">{collection.name}</h1>
         <div className="flex gap-2">
@@ -43,7 +43,7 @@ export default async function CollectionPage({
                 alt={collection.coverPhoto.title}
                 width={collection.coverPhoto.width}
                 height={collection.coverPhoto.height}
-                className="w-[30%] ml-3"
+                className="ml-3 w-[30%]"
               />
             </div>
           </div>

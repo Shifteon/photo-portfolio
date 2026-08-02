@@ -43,11 +43,11 @@ export default function UploadForm({ photo }: UploadFormProps) {
   }, [state.success, state.data, router]);
 
   return (
-    <Form action={action} className="w-full flex flex-col gap-3">
-      <h1 className="text-3xl p-6">
+    <Form action={action} className="flex w-full flex-col gap-3">
+      <h1 className="p-6 text-3xl">
         {isUpdate ? "Update Photo" : "Create Photo"}
       </h1>
-      <div className="flex flex-col gap-6 w-[90%] self-center bg-surface-container rounded-lg p-10">
+      <div className="flex w-[90%] flex-col gap-6 self-center rounded-lg bg-surface-container p-10">
         <Form.Field
           name="title"
           label="Title"

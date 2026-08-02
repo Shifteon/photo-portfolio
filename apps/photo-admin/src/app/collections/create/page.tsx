@@ -8,9 +8,9 @@ export default async function CreateCollectionPage() {
   const photos: Photo[] = await photoData.json();
 
   return (
-    <div className="h-full w-full mx-auto p-4">
+    <div className="mx-auto h-full w-full p-4">
       <h1 className="text-2xl font-bold">Create Collection</h1>
-      <div className="w-full h-full flex flex-col gap-4 items-center">
+      <div className="flex h-full w-full flex-col items-center gap-4">
         <CollectionForm photos={photos} action={createCollection} />
       </div>
     </div>
