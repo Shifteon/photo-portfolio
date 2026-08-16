@@ -1,12 +1,14 @@
 "use client";
 
-import { createPoemAction } from "@/app/actions/poemActions";
 import { CollectionPhotoSelector } from "@/app/collections/_components/CollectionPhotoSelector";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { CreatePoemSchema, Photo } from "@portfolio/types";
-import { Button, Form, MarkdownEditor } from "@portfolio/ui";
-import { useActionState, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useState } from "react";
+import { schemaResolver, useForm } from "@mantine/form";
+import { Alert, Button, Group, Stack, TextInput } from "@mantine/core";
+import { DateInput } from "@mantine/dates";
+import { MarkdownEditor } from "@/app/components/MarkdownEditor/MarkdownEditor";
+import { useRouter } from "next/navigation";
+import { createPoemAction } from "@/app/actions/poemActions";
 
 interface CreatePoemFormProps {
   photos: Photo[];
@@ -14,62 +16,99 @@ interface CreatePoemFormProps {
 
 export default function CreatePoemForm({ photos }: CreatePoemFormProps) {
   const [selectedPhotoIds, setSelectedPhotoIds] = useState<number[]>([]);
-  const [state, formAction, isPending] = useActionState(createPoemAction, {
-    success: false,
-    status: 200,
-    data: null,
-  });
-  const {control, handleSubmit} = useForm({
-    resolver: zodResolver(CreatePoemSchema)
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const router = useRouter();
+
+  const form = useForm({
+    mode: "uncontrolled",
+    initialValues: {
+      title: "",
+      slug: "",
+      content: "",
+      date: "",
+    },
+    validate: schemaResolver(CreatePoemSchema, { sync: true }),
   });
 
-  const onSubmit = () => {
-    // handleSubmit()
+  const onPhotoSelect = (photoIds: number[]) => {
+    setSelectedPhotoIds(photoIds);
+    if (photoIds.length) {
+      form.setFieldValue('photoId', photoIds[0]);
+    }
+  };
+
+  const onSubmit = async (values: any) => {
+    setSubmitError(null);
+
+    if (Object.keys(form.errors).length) {
+      setSubmitError("Please fix any errors");
+      return;
+    }
+
+    const createPoemRequestParseResult = CreatePoemSchema.safeParse(values);
+    if (!createPoemRequestParseResult.success) {
+      setSubmitError(createPoemRequestParseResult.error.message);
+      return;
+    }
+    const poemInsertResult = await createPoemAction(
+      createPoemRequestParseResult.data,
+    );
+    if (!poemInsertResult.success) {
+      setSubmitError("Error submitting!");
+      return;
+    }
+    router.push(`/poems/poem/${poemInsertResult.poem.slug}`);
   };
 
   return (
-    <Form className="mt-4 flex w-full flex-col gap-4" action={formAction}>
-      <div className="flex w-[40%] min-w-[200px] flex-col gap-4">
-        <Form.Field
-          type="text"
-          name="title"
+    <form onSubmit={form.onSubmit((values) => onSubmit(values))}>
+      <Stack mt="sm">
+        <TextInput
+          withAsterisk
           label="Title"
-          disabled={isPending}
-          required
+          key={form.key("title")}
+          {...form.getInputProps("title")}
         />
-        <Form.Field
-          type="text"
-          name="slug"
+        <TextInput
+          withAsterisk
           label="Slug"
-          disabled={isPending}
-          required
+          key={form.key("slug")}
+          {...form.getInputProps("slug")}
         />
-        <Form.Field
-          type="date"
-          name="date"
+        <DateInput
+          withAsterisk
           label="Date"
-          disabled={isPending}
-          required
+          key={form.key("date")}
+          {...form.getInputProps("date")}
         />
         <CollectionPhotoSelector
           photos={photos}
           label="Photo"
           limit={1}
           selectedIds={selectedPhotoIds}
-          onSelectionChange={(ids: number[]) => setSelectedPhotoIds(ids)}
+          onSelectionChange={onPhotoSelect}
         />
-        {selectedPhotoIds.length && (
-          <Form.Field
-            type="hidden"
-            name="photoId"
-            value={selectedPhotoIds[0]}
-          />
-        )}
-      </div>
-      <MarkdownEditor label="Poem" name="content" required />
-      <Button type="submit" className="self-end">
-        {isPending ? "Creating" : "Create"}
-      </Button>
-    </Form>
+        <input
+          type="hidden"
+          name="photoId"
+          key={form.key("photoId")}
+          {...form.getInputProps("photoId")}
+        />
+        <MarkdownEditor
+          label="Poem"
+          name="content"
+          required
+          inputProps={form.getInputProps("content")}
+        />
+        {submitError && 
+          <Alert variant="light" color="red" title="Failed to submit">
+            {submitError}
+          </Alert>
+        }
+        <Group justify="flex-end">
+          <Button type="submit" loading={form.submitting} disabled={form.submitting}>Submit</Button>
+        </Group>
+      </Stack>
+    </form>
   );
 }

@@ -19,7 +19,7 @@ export default async function PoemsPage() {
         {poems.length ? (
           <>
             {poems.map((poem) => {
-              <Link href={`poems/${poem.slug}`}>{poem.title}</Link>;
+              return <Link href={`poems/poem/${poem.slug}`} key={poem.slug}>{poem.title}</Link>;
             })}
           </>
         ) : (

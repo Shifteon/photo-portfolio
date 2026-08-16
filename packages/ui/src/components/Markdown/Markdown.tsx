@@ -8,23 +8,25 @@ interface MarkdownProps {
 }
 
 export const Markdown = ({ markdown, className }: MarkdownProps) => {
+  const processedMarkdown = markdown.replace(/^[ \t]+/gm, (match) =>
+    '\u00a0'.repeat(match.length)
+  );
+
   return (
     <div
       className={cn(
         [
           // Typography (Prose/Markdown layout)
-          "prose max-w-none font-garamond dark:prose-invert prose-h1:mb-0 prose-p:mt-1",
-          // Border & Corners
-          "rounded-md border border-zinc-200 dark:border-zinc-800",
+          "prose max-w-none font-garamond text-black dark:prose-invert prose-h1:mb-0 prose-h2:mb-0 prose-p:mt-1",
           // Background & Spacing
-          "bg-zinc-50/50 p-4 dark:bg-zinc-900/50",
+          "p-4",
           // Layout & Sizing
           "min-h-[150px] overflow-y-auto",
         ],
         className,
       )}
     >
-      <ReactMarkdown remarkPlugins={[remarkBreaks]}>{markdown}</ReactMarkdown>
+      <ReactMarkdown remarkPlugins={[remarkBreaks]}>{processedMarkdown}</ReactMarkdown>
     </div>
   );
 };
