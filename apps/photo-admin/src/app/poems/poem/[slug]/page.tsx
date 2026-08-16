@@ -1,8 +1,19 @@
-import { getPoemBySlug } from "@portfolio/api";
+import {
+  Button,
+  DataList,
+  DataListItem,
+  DataListItemLabel,
+  DataListItemValue,
+  Group,
+  Stack,
+  Title,
+} from "@mantine/core";
+import { deletePoem, getPoemBySlug } from "@portfolio/api";
 import { Markdown } from "@portfolio/ui";
+import DeletePoemButton from "./_components/deletePoemButton";
 
 interface PoemPageProps {
-  params: Promise<{slug: string}>
+  params: Promise<{ slug: string }>;
 }
 
 export default async function PoemPage({ params }: PoemPageProps) {
@@ -14,15 +25,30 @@ export default async function PoemPage({ params }: PoemPageProps) {
   }
   const poem = poemRequest.poem;
 
+  const poemData = [
+    { label: "Date", value: poem.date.toString() },
+    { label: "Slug", value: poem.slug },
+    { label: "Modified at", value: poem.modifiedAt.toString() },
+  ];
+
   return (
-    <div>
-      <h1 className="text-3xl">{poem.title}</h1>
-      <div>
-        <p>Date: {poem.date.toString()}</p>
-        <p>Slug: {poem.slug}</p>
-        <p>Modified at: {poem.modifiedAt.toString()}</p>
-      </div>
+    <Stack>
+      <Group justify="space-between">
+        <Title order={1}>{poem.title}</Title>
+        <DeletePoemButton poem={poem} />
+      </Group>
+      <Stack>
+        <DataList orientation="vertical">
+          {poemData.map((item) => (
+            <DataListItem key={item.label}>
+              <DataListItemLabel>{item.label}</DataListItemLabel>
+              <DataListItemValue>{item.value}</DataListItemValue>
+            </DataListItem>
+          ))}
+        </DataList>
+      </Stack>
+      <Title order={4}>Poem</Title>
       <Markdown markdown={poem.content} />
-    </div>
+    </Stack>
   );
 }

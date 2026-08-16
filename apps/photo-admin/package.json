@@ -17,6 +17,7 @@
     "@mantine/dates": "^9.5.1",
     "@mantine/form": "^9.5.1",
     "@mantine/hooks": "^9.5.1",
+    "@mantine/notifications": "^9.5.1",
     "@portfolio/api": "workspace:*",
     "@portfolio/types": "workspace:*",
     "@portfolio/ui": "workspace:*",
