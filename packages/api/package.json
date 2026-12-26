@@ -9,7 +9,8 @@
     "check-types": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:pull": "drizzle-kit pull"
+    "db:pull": "drizzle-kit pull",
+    "db:seed": "tsx src/db/seed.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.946.0",
@@ -26,6 +27,7 @@
   "devDependencies": {
     "@types/formidable": "^3.4.6",
     "dotenv": "^18.0.10",
-    "drizzle-kit": "1.0.0-rc.6"
+    "drizzle-kit": "1.0.0-rc.6",
+    "tsx": "^4.23.16"
   }
 }
