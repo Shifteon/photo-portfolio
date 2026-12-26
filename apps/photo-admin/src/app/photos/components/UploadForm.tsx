@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Form } from "@portfolio/ui";
+import { Button, FileInput, Paper, TextInput } from "@mantine/core";
 import { useActionState, useEffect } from "react";
 import {
   createPhoto,
@@ -17,7 +17,6 @@ const initialState: ActionState = {
   data: null,
 };
 
-// TODO: two different components for upload and insert? Might not be worth it at the moment at lease
 export interface UploadFormProps {
   photo?: Photo;
 }
@@ -43,44 +42,36 @@ export default function UploadForm({ photo }: UploadFormProps) {
   }, [state.success, state.data, router]);
 
   return (
-    <Form action={action} className="flex w-full flex-col gap-3">
+    <form action={action} className="flex w-full flex-col gap-3">
       <h1 className="p-6 text-3xl">
         {isUpdate ? "Update Photo" : "Create Photo"}
       </h1>
-      <div className="flex w-[90%] flex-col gap-6 self-center rounded-lg bg-surface-container p-10">
-        <Form.Field
+      <Paper withBorder p="xl" className="flex w-[90%] flex-col gap-6 self-center">
+        <TextInput
           name="title"
           label="Title"
-          type="text"
           error={state.errors?.title?.[0]}
           defaultValue={photo ? photo.title : ""}
           disabled={loading}
         />
-        <Form.Field
+        <FileInput
           name="file"
           label="File"
-          type="file"
+          accept="image/*"
           error={state.errors?.file?.[0]}
           disabled={loading}
         />
-        {photo ? (
-          <Form.Field type="hidden" name="id" value={photo.id}></Form.Field>
-        ) : null}
-        <Button
-          type="submit"
-          disabled={loading}
-          loading={loading}
-          className="self-end"
-        >
+        {photo ? <input type="hidden" name="id" value={photo.id} /> : null}
+        <Button type="submit" loading={loading} className="self-end">
           {loading ? "Uploading..." : "Submit"}
         </Button>
 
         {state.message && (
-          <p style={{ color: state.success ? "green" : "var(--color-error)" }}>
+          <p className={state.success ? "text-green-600" : "text-red-600"}>
             {state.message}
           </p>
         )}
-      </div>
-    </Form>
+      </Paper>
+    </form>
   );
 }

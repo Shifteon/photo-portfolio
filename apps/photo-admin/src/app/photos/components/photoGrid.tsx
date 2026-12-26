@@ -1,9 +1,10 @@
 "use client";
 
 import { Photo } from "@portfolio/types";
-import { Button, InteractivePhotoGrid } from "@portfolio/ui";
+import { InteractivePhotoGrid } from "@portfolio/ui";
+import { Button, Group, Paper } from "@mantine/core";
+import Link from "next/link";
 import { useState } from "react";
-import { Toolbar } from "@base-ui/react/toolbar";
 
 export interface PhotoGridProps {
   photos: Photo[];
@@ -15,17 +16,31 @@ export default function PhotoGrid({ photos }: PhotoGridProps) {
   return (
     <div>
       {selectedPhotoIds.length ? (
-        <Toolbar.Root className="sticky top-0 z-100 mt-4 mb-4 flex w-[95%] justify-end gap-2 self-start justify-self-center rounded-lg bg-surface-container p-3 pb-4">
-          {selectedPhotoIds.length === 1 ? (
-            <>
-              <Button href={`photos/${selectedPhotoIds[0]}/edit`}>
-                Update
-              </Button>
-              <Button href={`photos/${selectedPhotoIds[0]}`}>Details</Button>
-            </>
-          ) : null}
-          <Button variant="outline">Delete</Button>
-        </Toolbar.Root>
+        <Paper
+          withBorder
+          p="sm"
+          className="sticky top-0 z-100 mt-4 mb-4 flex w-full justify-end"
+        >
+          <Group gap="xs">
+            {selectedPhotoIds.length === 1 ? (
+              <>
+                <Button
+                  component={Link}
+                  href={`photos/${selectedPhotoIds[0]}/edit`}
+                >
+                  Update
+                </Button>
+                <Button
+                  component={Link}
+                  href={`photos/${selectedPhotoIds[0]}`}
+                >
+                  Details
+                </Button>
+              </>
+            ) : null}
+            <Button variant="outline">Delete</Button>
+          </Group>
+        </Paper>
       ) : null}
       <InteractivePhotoGrid
         photos={photos}

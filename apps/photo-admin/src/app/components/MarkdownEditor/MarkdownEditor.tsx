@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Markdown } from "@portfolio/ui/src/components/Markdown/Markdown";
+import { Markdown } from "@portfolio/ui";
 import { Textarea } from "@mantine/core";
 import { GetInputPropsReturnType } from "@mantine/form";
 

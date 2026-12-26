@@ -1,8 +1,9 @@
 import { THUMBNAIL_WIDTH } from "@/app/services/photoService";
 import { getPhoto } from "@portfolio/api";
 import { PhotoSchema } from "@portfolio/types";
-import { Button } from "@portfolio/ui";
+import { Button } from "@mantine/core";
 import Image from "next/image";
+import Link from "next/link";
 
 export default async function PhotoPage({
   params,
@@ -33,20 +34,12 @@ export default async function PhotoPage({
       <div className="mb-5 flex w-full justify-between gap-5">
         <h1 className="text-4xl">{photo.title}</h1>
         <div className="flex gap-2">
-          <Button
-            href={`${photo.id}/edit`}
-            variant="primary"
-            className="self-end"
-          >
-            Edit
-          </Button>
-          <Button
-            href={`${photo.id}/edit`}
-            variant="outline"
-            className="self-end"
-          >
-            Delete
-          </Button>
+          <Link href={`${photo.id}/edit`} className="self-end">
+            <Button>Edit</Button>
+          </Link>
+          <Link href={`${photo.id}/edit`} className="self-end">
+            <Button variant="outline">Delete</Button>
+          </Link>
         </div>
       </div>
       <div className="flex w-[75%] gap-2 self-center align-bottom">

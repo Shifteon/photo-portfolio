@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, EB_Garamond } from "next/font/google";
-import "./globals.css";
-import { AdminSideNav } from "./components/AdminSideNav";
 import {
   ColorSchemeScript,
   MantineProvider,
   mantineHtmlProps,
 } from "@mantine/core";
 import { Notifications } from "@mantine/notifications";
-import "@mantine/core/styles.css";
-import "@mantine/dates/styles.css";
-import "@mantine/notifications/styles.css";
+import { theme } from "@portfolio/ui";
+import "./globals.css";
+import { AdminSideNav } from "./components/AdminSideNav";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -40,19 +38,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" {...mantineHtmlProps}>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} ${ebGaramond.variable}`}
+      {...mantineHtmlProps}
+    >
       <head>
-        <ColorSchemeScript />
+        <ColorSchemeScript defaultColorScheme="auto" />
       </head>
       <body>
-        <MantineProvider>
-          <div
-            className={`${geistSans.variable} ${geistMono.variable} ${ebGaramond.variable} flex h-screen bg-surface-container text-on-surface`}
-          >
+        <MantineProvider theme={theme} defaultColorScheme="auto">
+          <div className="flex h-dvh flex-col md:flex-row">
             <AdminSideNav />
-            <main className="flex-1 overflow-auto rounded-l-4xl bg-background p-4 text-on-background">
-              {children}
-            </main>
+            <main className="flex-1 overflow-auto p-4">{children}</main>
           </div>
           <Notifications />
         </MantineProvider>

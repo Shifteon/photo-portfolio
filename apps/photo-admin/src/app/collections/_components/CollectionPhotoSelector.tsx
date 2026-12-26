@@ -1,7 +1,8 @@
 "use client";
 
 import { Photo } from "@portfolio/types";
-import { InteractivePhotoGrid, Dialog, Form } from "@portfolio/ui";
+import { InteractivePhotoGrid } from "@portfolio/ui";
+import { Button, Modal, Paper } from "@mantine/core";
 import { useState } from "react";
 
 interface CollectionPhotoSelectorProps {
@@ -23,45 +24,47 @@ export function CollectionPhotoSelector({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between rounded-lg border border-outline-variant bg-surface-container p-4">
+      <Paper
+        withBorder
+        p="md"
+        className="flex items-center justify-between"
+      >
         <div>
-          <h3 className="text-lg font-medium text-on-surface">{label}</h3>
-          <p className="text-sm text-on-surface-variant">
+          <h3 className="text-lg font-medium">{label}</h3>
+          <p className="text-sm text-neutral-500 dark:text-neutral-400">
             {selectedIds.length} photo{selectedIds.length !== 1 ? "s" : ""}{" "}
             selected
           </p>
         </div>
 
-        <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
-          <Dialog.Trigger>
-            {limit === 1 ? "Select Photo" : "Select Photos"}
-          </Dialog.Trigger>
-          <Dialog.Portal>
-            <Dialog.Backdrop />
-            <Dialog.Viewport>
-              <Dialog.Popup>
-                <div className="flex shrink-0 items-center justify-between border-b border-outline-variant p-2">
-                  <Dialog.Title>Select Photos</Dialog.Title>
-                </div>
+        <Button type="button" variant="outline" onClick={() => setIsOpen(true)}>
+          {limit === 1 ? "Select Photo" : "Select Photos"}
+        </Button>
 
-                <div className="min-h-0 flex-1 overflow-y-auto p-6">
-                  <InteractivePhotoGrid
-                    photos={photos}
-                    selectedIds={selectedIds}
-                    onSelectionChange={onSelectionChange}
-                    limit={limit}
-                    targetColumns={4}
-                  />
-                </div>
+        <Modal
+          opened={isOpen}
+          onClose={() => setIsOpen(false)}
+          title="Select Photos"
+          size="xl"
+          centered
+        >
+          <div className="max-h-[70vh] overflow-y-auto py-4">
+            <InteractivePhotoGrid
+              photos={photos}
+              selectedIds={selectedIds}
+              onSelectionChange={onSelectionChange}
+              limit={limit}
+              targetColumns={4}
+            />
+          </div>
 
-                <div className="flex shrink-0 justify-end p-4">
-                  <Dialog.Close>Done</Dialog.Close>
-                </div>
-              </Dialog.Popup>
-            </Dialog.Viewport>
-          </Dialog.Portal>
-        </Dialog.Root>
-      </div>
+          <div className="flex justify-end pt-4">
+            <Button type="button" onClick={() => setIsOpen(false)}>
+              Done
+            </Button>
+          </div>
+        </Modal>
+      </Paper>
     </div>
   );
 }

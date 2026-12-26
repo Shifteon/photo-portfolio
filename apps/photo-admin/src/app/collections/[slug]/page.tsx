@@ -1,7 +1,9 @@
 import { getCollection } from "@portfolio/api";
 import { CollectionSchema } from "@portfolio/types";
-import { Button, PhotoGrid } from "@portfolio/ui";
+import { PhotoGrid } from "@portfolio/ui";
+import { Button } from "@mantine/core";
 import Image from "next/image";
+import Link from "next/link";
 
 export default async function CollectionPage({
   params,
@@ -28,7 +30,9 @@ export default async function CollectionPage({
       <div className="flex justify-between">
         <h1 className="text-4xl">{collection.name}</h1>
         <div className="flex gap-2">
-          <Button href={`${slug}/edit`}>Edit</Button>
+          <Link href={`${slug}/edit`}>
+            <Button>Edit</Button>
+          </Link>
           <Button variant="outline">Delete</Button>
         </div>
       </div>

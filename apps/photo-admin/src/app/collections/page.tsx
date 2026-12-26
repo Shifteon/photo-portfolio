@@ -1,7 +1,8 @@
 import { getCollections } from "@portfolio/api";
-import { CollectionsGrid, Button } from "@portfolio/ui";
 import { Collection } from "@portfolio/types";
+import { Button } from "@mantine/core";
 import Link from "next/link";
+import { CollectionsGrid } from "../components/CollectionsGrid";
 
 export default async function CollectionsPage() {
   const collectionsData = await getCollections();

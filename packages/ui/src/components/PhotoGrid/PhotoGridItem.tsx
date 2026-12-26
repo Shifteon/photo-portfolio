@@ -25,7 +25,7 @@ export function PhotoGridItem({
     >
       <div
         className={`relative overflow-hidden ${
-          selected ? "ring-4 ring-primary" : ""
+          selected ? "ring-3 ring-neutral-900 dark:ring-neutral-100" : ""
         }`}
       >
         <Image

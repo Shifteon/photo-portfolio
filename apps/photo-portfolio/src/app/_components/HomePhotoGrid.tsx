@@ -1,6 +1,6 @@
 "use client";
 
-import { Dialog } from "@base-ui/react";
+import { Loader, Modal } from "@mantine/core";
 import { Photo } from "@portfolio/types";
 import { MasonryGrid } from "@portfolio/ui";
 import Image from "next/image";
@@ -14,61 +14,6 @@ interface PhotoDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   photo: Photo | null;
-}
-
-function Loader() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-      <radialGradient
-        id="a18"
-        cx=".66"
-        fx=".66"
-        cy=".3125"
-        fy=".3125"
-        gradientTransform="scale(1.5)"
-      >
-        <stop offset="0" stopColor="#535353"></stop>
-        <stop offset=".3" stopColor="#535353" stopOpacity=".9"></stop>
-        <stop offset=".6" stopColor="#535353" stopOpacity=".6"></stop>
-        <stop offset=".8" stopColor="#535353" stopOpacity=".3"></stop>
-        <stop offset="1" stopColor="#535353" stopOpacity="0"></stop>
-      </radialGradient>
-      <circle
-        transform-origin="center"
-        fill="none"
-        stroke="url(#a18)"
-        stroke-width="15"
-        stroke-linecap="round"
-        stroke-dasharray="200 1000"
-        stroke-dashoffset="0"
-        cx="100"
-        cy="100"
-        r="70"
-      >
-        <animateTransform
-          type="rotate"
-          attributeName="transform"
-          calcMode="spline"
-          dur="2"
-          values="360;0"
-          keyTimes="0;1"
-          keySplines="0 0 1 1"
-          repeatCount="indefinite"
-        ></animateTransform>
-      </circle>
-      <circle
-        transform-origin="center"
-        fill="none"
-        opacity=".2"
-        stroke="#535353"
-        stroke-width="15"
-        stroke-linecap="round"
-        cx="100"
-        cy="100"
-        r="70"
-      ></circle>
-    </svg>
-  );
 }
 
 function PhotoDialog({ open, onOpenChange, photo }: PhotoDialogProps) {
@@ -96,32 +41,45 @@ function PhotoDialog({ open, onOpenChange, photo }: PhotoDialogProps) {
   }, [open, photo]);
 
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
-      <Dialog.Portal className="fixed inset-0 flex h-full w-full items-center justify-center">
-        <Dialog.Backdrop className="fixed inset-0 min-h-dvh bg-black opacity-70 transition-opacity duration-500 data-ending-style:opacity-0 data-starting-style:opacity-0" />
-        <Dialog.Popup
-          className="data-befor fixed z-100 flex h-full max-h-[95vh] w-full max-w-[95vw] scale-100 flex-col justify-center border-none bg-transparent transition-[scale] duration-200 ease-out outline-none"
+    <Modal
+      opened={open}
+      onClose={() => onOpenChange(false)}
+      withCloseButton={false}
+      centered
+      size="95vw"
+      padding={0}
+      styles={{
+        content: {
+          backgroundColor: "transparent",
+          boxShadow: "none",
+        },
+        body: {
+          position: "relative",
+          width: "95vw",
+          height: "95vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        },
+      }}
+      overlayProps={{ backgroundOpacity: 0.7 }}
+    >
+      {photo ? (
+        <div
+          className="relative flex h-full w-full cursor-pointer items-center justify-center"
           onClick={() => onOpenChange(false)}
         >
-          {photo ? (
-            <>
-              <Image
-                src={photo.storagePath}
-                alt={photo.title}
-                fill
-                className="z-101 h-full w-full self-center object-contain"
-                quality={100}
-              />
-              {showSpinner ? (
-                <div className="h-[100px] w-[100px] self-center">
-                  <Loader />
-                </div>
-              ) : null}
-            </>
-          ) : null}
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
+          <Image
+            src={photo.storagePath}
+            alt={photo.title}
+            fill
+            className="z-10 object-contain"
+            quality={100}
+          />
+          {showSpinner ? <Loader size="lg" color="gray" /> : null}
+        </div>
+      ) : null}
+    </Modal>
   );
 }
 

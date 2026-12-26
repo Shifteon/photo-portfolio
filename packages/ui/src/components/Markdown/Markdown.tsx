@@ -17,7 +17,7 @@ export const Markdown = ({ markdown, className }: MarkdownProps) => {
       className={cn(
         [
           // Typography (Prose/Markdown layout)
-          "prose max-w-none font-garamond text-black dark:prose-invert prose-h1:mb-0 prose-h2:mb-0 prose-p:mt-1",
+          "prose max-w-none font-garamond text-neutral-900 dark:text-neutral-100 dark:prose-invert prose-h1:mb-0 prose-h2:mb-0 prose-p:mt-1",
           // Background & Spacing
           "p-4",
           // Layout & Sizing

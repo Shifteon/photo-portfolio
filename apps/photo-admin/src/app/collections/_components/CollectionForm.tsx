@@ -1,8 +1,10 @@
 "use client";
 
-import { Button, Form, MasonryGrid, SortableList } from "@portfolio/ui";
+import { MasonryGrid } from "@portfolio/ui";
+import { Button, NumberInput, TextInput } from "@mantine/core";
 import { useActionState, useState, useMemo } from "react";
 import { Photo, Collection } from "@portfolio/types";
+import { SortableList } from "../../components/SortableList";
 import { CollectionPhotoSelector } from "./CollectionPhotoSelector";
 import { PhotoSortableItem } from "./PhotoSortableItem";
 
@@ -72,42 +74,51 @@ export default function CollectionForm({
   return (
     <div className="w-full">
       <div className="mb-8 flex items-center justify-between">
-        <div className="flex items-center gap-2 text-sm text-on-surface-variant">
-          <span className={step === 1 ? "font-medium text-primary" : ""}>
+        <div className="flex items-center gap-2 text-sm text-neutral-500 dark:text-neutral-400">
+          <span
+            className={
+              step === 1
+                ? "font-medium text-neutral-900 dark:text-neutral-100"
+                : ""
+            }
+          >
             Step 1: Details
           </span>
           <span>&rarr;</span>
-          <span className={step === 2 ? "font-medium text-primary" : ""}>
+          <span
+            className={
+              step === 2
+                ? "font-medium text-neutral-900 dark:text-neutral-100"
+                : ""
+            }
+          >
             Step 2: Photos
           </span>
         </div>
       </div>
 
       <div className="mx-auto flex h-full w-full flex-col items-center justify-center">
-        <Form action={formAction} className="w-full">
+        <form action={formAction} className="w-full">
           {/* Step 1: Details */}
           <div className={step === 1 ? "w-full space-y-6" : "hidden"}>
             <div className="w-full space-y-4">
-              <Form.Field
+              <TextInput
                 name="name"
                 label="Name"
-                type="text"
                 defaultValue={initialData?.name}
                 error={state.errors?.name?.[0]}
                 required
               />
-              <Form.Field
+              <TextInput
                 name="slug"
                 label="Slug"
-                type="text"
                 defaultValue={initialData?.slug}
                 error={state.errors?.slug?.[0]}
                 required
               />
-              <Form.Field
+              <NumberInput
                 name="order"
                 label="Order"
-                type="number"
                 defaultValue={initialData?.order}
                 error={state.errors?.order?.[0]}
               />
@@ -151,7 +162,7 @@ export default function CollectionForm({
 
               {selectedPhotos.length > 0 && (
                 <div className="mt-4 w-full">
-                  <h3 className="mb-2 text-sm font-medium text-on-surface">
+                  <h3 className="mb-2 text-sm font-medium">
                     Selected Photos ({selectedPhotos.length})
                   </h3>
                   <div className="grid w-full grid-cols-[1fr_2fr] gap-4">
@@ -190,15 +201,15 @@ export default function CollectionForm({
               />
             ))}
 
-            <div className="flex justify-between border-t border-outline-variant pt-4">
+            <div className="flex justify-between border-t border-neutral-200 pt-4 dark:border-neutral-800">
               <Button
                 type="button"
-                variant="secondary"
+                variant="outline"
                 onClick={() => setStep(1)}
               >
                 Back
               </Button>
-              <Button type="submit" disabled={isPending}>
+              <Button type="submit" loading={isPending}>
                 {isPending
                   ? initialData
                     ? "Updating..."
@@ -212,12 +223,12 @@ export default function CollectionForm({
 
           {state.message && (
             <p
-              className={`mt-4 ${state.success ? "text-green-600" : "text-error"}`}
+              className={`mt-4 ${state.success ? "text-green-600" : "text-red-600"}`}
             >
               {state.message}
             </p>
           )}
-        </Form>
+        </form>
       </div>
     </div>
   );

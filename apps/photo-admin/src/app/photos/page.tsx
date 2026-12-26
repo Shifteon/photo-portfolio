@@ -1,7 +1,8 @@
 import { getAllPhotos } from "@portfolio/api";
 import { Photo } from "@portfolio/types";
+import { Button } from "@mantine/core";
+import Link from "next/link";
 import PhotoGrid from "./components/photoGrid";
-import { Button } from "@portfolio/ui";
 
 export default async function PhotosPage() {
   const photoData = await getAllPhotos();
@@ -11,7 +12,9 @@ export default async function PhotosPage() {
     <div className="flex flex-col gap-5 p-4">
       <div className="flex justify-between">
         <h1 className="text-4xl">Photos</h1>
-        <Button href="/photos/upload">Upload Photo</Button>
+        <Link href="/photos/upload">
+          <Button>Upload Photo</Button>
+        </Link>
       </div>
       <div className="w-[95%] self-center">
         {!photos || photos.length === 0 ? (

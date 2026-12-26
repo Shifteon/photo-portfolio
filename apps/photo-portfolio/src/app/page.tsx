@@ -1,5 +1,4 @@
 import { getCollection } from "@portfolio/api";
-import { PhotoGrid } from "@portfolio/ui";
 import { Collection, Photo } from "@portfolio/types";
 import HomePhotoGrid from "./_components/HomePhotoGrid";
 
@@ -35,12 +34,12 @@ export default async function Home() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background text-on-background">
+    <div className="flex min-h-screen flex-col">
       <header>
-        <div className="border-b border-on-surface-variant">
+        <div className="border-b border-neutral-200 dark:border-neutral-800">
           <h1 className="p-1 pb-0 text-4xl md:text-6xl">
             Benjamin Wyatt
-            <span className="ml-1 text-2xl text-on-surface-variant">
+            <span className="ml-1 text-2xl text-neutral-500 dark:text-neutral-400">
               {" "}
               Photography
             </span>
@@ -51,20 +50,20 @@ export default async function Home() {
       <main className="flex w-full flex-1 flex-col items-center">
         <div className="w-full max-w-[1600px] p-2">
           {error ? (
-            <div className="py-20 text-center text-error">
+            <div className="py-20 text-center text-red-600 dark:text-red-400">
               <p>Error fetching photos</p>
             </div>
           ) : photos.length > 0 ? (
             <HomePhotoGrid photos={photos} />
           ) : (
-            <div className="py-20 text-center text-on-surface-variant">
+            <div className="py-20 text-center text-neutral-500 dark:text-neutral-400">
               <p className="text-lg">No photos found.</p>
             </div>
           )}
         </div>
       </main>
 
-      <footer className="py-8 text-center text-sm text-on-surface-variant">
+      <footer className="py-8 text-center text-sm text-neutral-500 dark:text-neutral-400">
         <p>
           &copy; {new Date().getFullYear()} Benjamin Wyatt. All rights reserved.
         </p>
