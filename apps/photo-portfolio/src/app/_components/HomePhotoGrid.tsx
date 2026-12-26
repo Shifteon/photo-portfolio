@@ -16,7 +16,7 @@ interface PhotoDialogProps {
   photo: Photo | null;
 }
 
-function PhotoDialog({ open, onOpenChange, photo }: PhotoDialogProps) {
+export function PhotoDialog({ open, onOpenChange, photo }: PhotoDialogProps) {
   const [showSpinner, setShowSpinner] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 

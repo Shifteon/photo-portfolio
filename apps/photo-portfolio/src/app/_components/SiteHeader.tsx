@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const isPhotography =
+    pathname.startsWith("/photography") || pathname.startsWith("/film");
   const isPoetry = pathname.startsWith("/poetry");
 
   return (
@@ -19,10 +21,10 @@ export function SiteHeader() {
 
         <nav className="flex items-center gap-1.5 text-sm md:gap-2">
           <Link
-            href="/"
-            aria-current={!isPoetry ? "page" : undefined}
+            href="/photography"
+            aria-current={isPhotography ? "page" : undefined}
             className={`rounded-md px-2.5 py-1 transition-colors ${
-              !isPoetry
+              isPhotography
                 ? "bg-neutral-100 font-medium text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100"
                 : "text-neutral-500 hover:bg-neutral-50 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-900 dark:hover:text-neutral-100"
             }`}

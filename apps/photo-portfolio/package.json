@@ -10,12 +10,14 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
+    "@mantine/carousel": "^9.5.1",
     "@mantine/core": "^9.5.1",
     "@mantine/hooks": "^9.5.1",
     "@portfolio/api": "workspace:*",
     "@portfolio/types": "workspace:*",
     "@portfolio/ui": "workspace:*",
     "@tailwindcss/postcss": "^4.1.17",
+    "embla-carousel-react": "^8.6.0",
     "next": "16.0.10",
     "postcss-preset-mantine": "^1.18.0",
     "postcss-simple-vars": "^7.0.1",

@@ -1,6 +1,7 @@
 @layer theme, base, mantine, components, utilities;
 @import "tailwindcss";
 @import "@mantine/core/styles.layer.css";
+@import "@mantine/carousel/styles.layer.css";
 @plugin "@tailwindcss/typography";
 @source './src/**/*.{js,ts,jsx,tsx,mdx}';
 @source '../../../../packages/ui/src/**/*.{js,ts,jsx,tsx,mdx}';

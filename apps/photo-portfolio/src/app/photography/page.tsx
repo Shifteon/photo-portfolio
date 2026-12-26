@@ -1,0 +1,60 @@
+import { getCollection } from "@portfolio/api";
+import { Collection, Photo } from "@portfolio/types";
+import HomePhotoGrid from "../_components/HomePhotoGrid";
+import { SiteHeader } from "../_components/SiteHeader";
+
+export const revalidate = 60;
+
+export default async function PhotographyPage() {
+  let photos: Photo[] = [];
+  let error = null;
+
+  try {
+    const response = await getCollection("home");
+
+    if (!response.ok) {
+      console.warn(
+        "Home collection fetch failed:",
+        response.status,
+        await response.text(),
+      );
+    } else {
+      const collection: Collection = await response.json();
+
+      if (collection && collection.photos) {
+        photos = collection.photos;
+      }
+    }
+  } catch (e) {
+    console.error("Error fetching home collection:", e);
+    error = "Failed to load gallery.";
+  }
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <SiteHeader />
+
+      <main className="flex w-full flex-1 flex-col items-center">
+        <div className="w-full max-w-[1600px] p-2">
+          {error ? (
+            <div className="py-20 text-center text-red-600 dark:text-red-400">
+              <p>Error fetching photos</p>
+            </div>
+          ) : photos.length > 0 ? (
+            <HomePhotoGrid photos={photos} />
+          ) : (
+            <div className="py-20 text-center text-neutral-500 dark:text-neutral-400">
+              <p className="text-lg">No photos found.</p>
+            </div>
+          )}
+        </div>
+      </main>
+
+      <footer className="py-8 text-center text-sm text-neutral-500 dark:text-neutral-400">
+        <p>
+          &copy; {new Date().getFullYear()} Benjamin Wyatt. All rights reserved.
+        </p>
+      </footer>
+    </div>
+  );
+}
