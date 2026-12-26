@@ -35,7 +35,6 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "BW Admin",
   description: "Admin app for Ben Wyatt's photography and poetry portfolio",
-  manifest: "/site.webmanifest",
   icons: {
     icon: [
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
