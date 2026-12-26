@@ -19,11 +19,12 @@ export default function DeletePoemButton({ poem }: DeletePoemButtonProps) {
 
   const deletePoem = async () => {
     setDeleting(true);
-    const deleteResult = await deletePoemAction(poem.writingId);
+    const deleteResult = await deletePoemAction(poem.id);
     if (!deleteResult.success) {
       notifications.show({
         title: "Failed!",
         message: "Failed to delete poem!",
+        color: 'red',
       });
       setDeleting(false);
       return;

@@ -2,4 +2,3 @@
 export * from "./src/collection";
 export * from "./src/photo";
 export * from "./src/poem";
-export * from "./src/writing";

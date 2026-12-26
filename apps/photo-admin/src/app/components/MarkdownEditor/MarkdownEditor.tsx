@@ -9,6 +9,7 @@ interface MarkdownEditorProps {
   label?: string | undefined;
   name?: string | undefined;
   required?: boolean | undefined;
+  initialValue?: string;
   inputProps?: GetInputPropsReturnType;
 }
 
@@ -16,9 +17,17 @@ export const MarkdownEditor = ({
   label,
   name,
   inputProps,
+  initialValue,
   required = false,
 }: MarkdownEditorProps) => {
-  const [markdown, setMarkdown] = useState<string>("");
+  const defaultPreview =
+    initialValue ??
+    (typeof inputProps?.defaultValue === "string"
+      ? inputProps.defaultValue
+      : typeof inputProps?.value === "string"
+        ? inputProps.value
+        : "");
+  const [markdown, setMarkdown] = useState<string>(defaultPreview);
 
   return (
     <div>

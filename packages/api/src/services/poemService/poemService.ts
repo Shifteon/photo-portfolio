@@ -1,8 +1,11 @@
-import { CreatePoemRequest, Poem, PoemSchema } from "@portfolio/types";
-import { getSupabaseClient } from "../../utils/getSupabaseClient";
-import { transformSnakeCaseToCamelCase } from "../../utils/objectKeyTransforms";
-import { flattenObject } from "../../utils/flattenObject";
-import { createWriting, deleteWriting, WRITING_TABLE_NAME } from "./writingService";
+import {
+  CreatePoemRequest,
+  Poem,
+  UpdatePoemRequest,
+} from "@portfolio/types";
+import { desc, eq } from "drizzle-orm";
+import { getDb } from "../../db";
+import { poems } from "../../db/schema";
 
 interface PoemSuccessResponse {
   success: true;
@@ -11,199 +14,130 @@ interface PoemSuccessResponse {
 
 interface PoemErrorResponse {
   success: false;
+  error?: string;
 }
 
 export type CreatePoemResponse = PoemSuccessResponse | PoemErrorResponse;
-export type GetPoemResponse = CreatePoemResponse;
+export type GetPoemResponse = PoemSuccessResponse | PoemErrorResponse;
+export type UpdatePoemResponse = PoemSuccessResponse | PoemErrorResponse;
 export type ListPoemResponse =
   | {
-    success: true;
-    poems: Poem[];
-  }
+      success: true;
+      poems: Poem[];
+    }
   | PoemErrorResponse;
 export type DeletePoemResponse = {
   success: boolean;
 };
 
-const POEM_TABLE_NAME = "poems";
-
 export const createPoem = async (
   createPoemRequest: CreatePoemRequest,
 ): Promise<CreatePoemResponse> => {
-  const { title, slug, content, photoId, date } = createPoemRequest;
-
   try {
-    const supabaseClient = getSupabaseClient();
+    const db = getDb();
+    const [poem] = await db
+      .insert(poems)
+      .values({
+        title: createPoemRequest.title,
+        slug: createPoemRequest.slug,
+        content: createPoemRequest.content,
+        date: createPoemRequest.date,
+        photoId: createPoemRequest.photoId ?? null,
+      })
+      .returning();
 
-    const writing = await createWriting({ title, slug, content, date }, supabaseClient);
-    console.log("writing: ", writing);
-
-    if (!writing) {
-      console.error("Failed to get writing");
-      return {
-        success: false,
-      }
+    if (!poem) {
+      return { success: false, error: "Failed to create poem" };
     }
 
-    const { error } = await supabaseClient
-      .from(POEM_TABLE_NAME)
-      .insert({
-        writing_id: writing.writingId,
-        photo_id: photoId || null,
-      });
-
-    if (error) {
-      console.error(error);
-      return {
-        success: false,
-      };
-    }
-
-    const poemRequest = await getPoemBySlug(writing.slug);
-    // TODO: handle this better
-    if (!poemRequest.success) {
-      return {
-        success: false,
-      }
-    }
-
-    return {
-      success: true,
-      poem: poemRequest.poem,
-    };
+    return { success: true, poem };
   } catch (error) {
     console.error(error);
-    return {
-      success: false,
-    };
+    return { success: false, error: "Failed to create poem" };
   }
 };
 
-export const getPoem = async (poemId: string): Promise<GetPoemResponse> => {
+export const getPoem = async (id: string): Promise<GetPoemResponse> => {
   try {
-    const supabaseClient = getSupabaseClient();
+    const db = getDb();
+    const [poem] = await db.select().from(poems).where(eq(poems.id, id));
 
-    const { data: dbPoem, error } = await supabaseClient
-      .from(POEM_TABLE_NAME)
-      .select(`
-        *,
-        ${WRITING_TABLE_NAME} (
-          *
-        )  
-      `)
-      .eq("id", poemId)
-      .single();
-
-    if (error) {
-      console.error(error);
-      return {
-        success: false,
-      };
+    if (!poem) {
+      return { success: false, error: "Poem not found" };
     }
 
-    const poemParseResult = PoemSchema.safeParse(
-      transformSnakeCaseToCamelCase(flattenObject(dbPoem)),
-    );
-    if (poemParseResult.error) {
-      return {
-        success: false,
-      };
-    }
-
-    return {
-      success: true,
-      poem: poemParseResult.data,
-    };
+    return { success: true, poem };
   } catch (error) {
     console.error(error);
-    return {
-      success: false,
-    };
+    return { success: false, error: "Failed to fetch poem" };
   }
 };
 
 export const getPoemBySlug = async (slug: string): Promise<GetPoemResponse> => {
   try {
-    const supabaseClient = getSupabaseClient();
+    const db = getDb();
+    const [poem] = await db.select().from(poems).where(eq(poems.slug, slug));
 
-    const { data, error } = await supabaseClient
-      .from(POEM_TABLE_NAME)
-      .select(`
-        *,
-        ${WRITING_TABLE_NAME}!inner (
-          *
-        )  
-      `)
-      .eq("writing.slug", slug)
-      .single();
-
-    if (error) {
-      console.error(error);
-      return {
-        success: false,
-      };
+    if (!poem) {
+      return { success: false, error: "Poem not found" };
     }
 
-    const poemParseResult = PoemSchema.safeParse(
-      transformSnakeCaseToCamelCase(flattenObject(data)),
-    );
-    if (poemParseResult.error) {
-      return {
-        success: false,
-      };
-    }
-
-    return {
-      success: true,
-      poem: poemParseResult.data,
-    };
+    return { success: true, poem };
   } catch (error) {
     console.error(error);
-    return {
-      success: false,
-    }
+    return { success: false, error: "Failed to fetch poem" };
   }
 };
 
 export const listPoems = async (): Promise<ListPoemResponse> => {
   try {
-    const supabaseClient = getSupabaseClient();
+    const db = getDb();
+    const rows = await db.select().from(poems).orderBy(desc(poems.date));
 
-    const { data: dbPoems, error } = await supabaseClient
-      .from(POEM_TABLE_NAME)
-      .select(`
-        *,
-        ${WRITING_TABLE_NAME} (
-          *
-        )
-      `);
-
-    if (error) {
-      console.error(error);
-      return {
-        success: false,
-      };
-    }
-
-    const poems = dbPoems.map((dbPoem) => {
-      return PoemSchema.parse(transformSnakeCaseToCamelCase(flattenObject(dbPoem)));
-    });
-
-    return {
-      success: true,
-      poems,
-    };
+    return { success: true, poems: rows };
   } catch (error) {
     console.error(error);
-    return {
-      success: false,
-    };
+    return { success: false, error: "Failed to list poems" };
   }
 };
 
-export const deletePoem = async (writingId: string): Promise<DeletePoemResponse> => {
-  const deleteRequest = await deleteWriting(writingId);
-  return {
-    success: deleteRequest,
-  };
-}
+export const updatePoem = async (
+  id: string,
+  updatePoemRequest: UpdatePoemRequest,
+): Promise<UpdatePoemResponse> => {
+  try {
+    const db = getDb();
+    const [poem] = await db
+      .update(poems)
+      .set({
+        ...updatePoemRequest,
+        modifiedAt: new Date(),
+      })
+      .where(eq(poems.id, id))
+      .returning();
+
+    if (!poem) {
+      return { success: false, error: "Poem not found" };
+    }
+
+    return { success: true, poem };
+  } catch (error) {
+    console.error(error);
+    return { success: false, error: "Failed to update poem" };
+  }
+};
+
+export const deletePoem = async (id: string): Promise<DeletePoemResponse> => {
+  try {
+    const db = getDb();
+    const [deleted] = await db
+      .delete(poems)
+      .where(eq(poems.id, id))
+      .returning({ id: poems.id });
+
+    return { success: Boolean(deleted) };
+  } catch (error) {
+    console.error(error);
+    return { success: false };
+  }
+};

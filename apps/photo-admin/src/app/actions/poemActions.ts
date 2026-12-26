@@ -1,12 +1,48 @@
 "use server";
 
-import { CreatePoemRequest } from "@portfolio/types";
-import { createPoem, CreatePoemResponse, deletePoem, DeletePoemResponse } from "@portfolio/api";
+import { CreatePoemRequest, UpdatePoemRequest } from "@portfolio/types";
+import {
+  createPoem,
+  CreatePoemResponse,
+  deletePoem,
+  DeletePoemResponse,
+  updatePoem,
+  UpdatePoemResponse,
+} from "@portfolio/api";
+import { revalidatePath } from "next/cache";
 
-export const createPoemAction = async (createPoemRequest: CreatePoemRequest): Promise<CreatePoemResponse> => {
-  return createPoem(createPoemRequest);
+export const createPoemAction = async (
+  createPoemRequest: CreatePoemRequest,
+): Promise<CreatePoemResponse> => {
+  const result = await createPoem(createPoemRequest);
+  if (result.success) {
+    revalidatePath("/poems");
+  }
+  return result;
 };
 
-export const deletePoemAction = async (writingId: string): Promise<DeletePoemResponse> => {
-  return deletePoem(writingId);
+export const updatePoemAction = async (
+  id: string,
+  updatePoemRequest: UpdatePoemRequest,
+  previousSlug?: string,
+): Promise<UpdatePoemResponse> => {
+  const result = await updatePoem(id, updatePoemRequest);
+  if (result.success) {
+    revalidatePath("/poems");
+    revalidatePath(`/poems/poem/${result.poem.slug}`);
+    if (previousSlug && previousSlug !== result.poem.slug) {
+      revalidatePath(`/poems/poem/${previousSlug}`);
+    }
+  }
+  return result;
+};
+
+export const deletePoemAction = async (
+  id: string,
+): Promise<DeletePoemResponse> => {
+  const result = await deletePoem(id);
+  if (result.success) {
+    revalidatePath("/poems");
+  }
+  return result;
 };
