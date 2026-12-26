@@ -27,6 +27,8 @@ const ebGaramond = EB_Garamond({
   subsets: ["latin"],
 });
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Photo Portfolio Admin",
   description: "Photo Portfolio Admin application",
