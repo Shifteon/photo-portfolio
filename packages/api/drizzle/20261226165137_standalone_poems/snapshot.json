@@ -1,0 +1,546 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "5e5d01f6-1815-4f63-bf31-cbdb9665442e",
+  "prevIds": [
+    "ddf99932-5576-4851-ab1b-bd1843cdbf5b"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "poems"
+      ],
+      "writes": [
+        "s|fk|public.poems.poems_photo_id_fkey1",
+        "n|fk|public.poems.poems_photo_id_fkey1",
+        "e|fk|public.poems.poems_photo_id_fkey1",
+        "n|con|public.poems.poems_photo_id_fkey1"
+      ],
+      "reads": [
+        "n|tbl|public.poems",
+        "n|sch|public",
+        "e|col|public.poems.photo_id"
+      ]
+    },
+    {
+      "statementType": "drop_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "poems"
+      ],
+      "writes": [
+        "s|fk|public.poems.poems_writing_id_fkey",
+        "n|fk|public.poems.poems_writing_id_fkey",
+        "e|fk|public.poems.poems_writing_id_fkey",
+        "n|con|public.poems.poems_writing_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.poems",
+        "n|sch|public",
+        "e|col|public.poems.writing_id"
+      ]
+    },
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "writing"
+      ],
+      "writes": [
+        "s|tbl|public.writing",
+        "n|tbl|public.writing",
+        "e|tbl|public.writing",
+        "n|rel|public.writing",
+        "n|type|public.writing"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_pk",
+      "statementTarget": [
+        "table",
+        "public",
+        "poems"
+      ],
+      "writes": [
+        "s|pk|public.poems",
+        "n|pk|public.poems",
+        "e|pk|public.poems",
+        "n|con|public.poems.poems_pkey1",
+        "n|rel|public.poems_pkey1"
+      ],
+      "reads": [
+        "n|tbl|public.poems",
+        "n|sch|public",
+        "e|col|public.poems.poem_id"
+      ],
+      "sharedWrites": [
+        "e|uniqueness|public.poems.poem_id"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "poems",
+        "id"
+      ],
+      "writes": [
+        "s|col|public.poems.id",
+        "n|col|public.poems.id",
+        "e|col|public.poems.id"
+      ],
+      "reads": [
+        "n|tbl|public.poems",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "poems",
+        "title"
+      ],
+      "writes": [
+        "s|col|public.poems.title",
+        "n|col|public.poems.title",
+        "e|col|public.poems.title"
+      ],
+      "reads": [
+        "n|tbl|public.poems",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "poems",
+        "slug"
+      ],
+      "writes": [
+        "s|col|public.poems.slug",
+        "n|col|public.poems.slug",
+        "e|col|public.poems.slug"
+      ],
+      "reads": [
+        "n|tbl|public.poems",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "poems",
+        "content"
+      ],
+      "writes": [
+        "s|col|public.poems.content",
+        "n|col|public.poems.content",
+        "e|col|public.poems.content"
+      ],
+      "reads": [
+        "n|tbl|public.poems",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "poems",
+        "date"
+      ],
+      "writes": [
+        "s|col|public.poems.date",
+        "n|col|public.poems.date",
+        "e|col|public.poems.date"
+      ],
+      "reads": [
+        "n|tbl|public.poems",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "poems",
+        "modified_at"
+      ],
+      "writes": [
+        "s|col|public.poems.modified_at",
+        "n|col|public.poems.modified_at",
+        "e|col|public.poems.modified_at"
+      ],
+      "reads": [
+        "n|tbl|public.poems",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_pk",
+      "statementTarget": [
+        "table",
+        "public",
+        "poems"
+      ],
+      "writes": [
+        "s|pk|public.poems",
+        "n|pk|public.poems",
+        "e|pk|public.poems",
+        "n|con|public.poems.poems_pkey",
+        "n|rel|public.poems_pkey"
+      ],
+      "reads": [
+        "n|tbl|public.poems",
+        "n|sch|public",
+        "n|col|public.poems.id"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "poems",
+        "poem_id"
+      ],
+      "writes": [
+        "s|col|public.poems.poem_id",
+        "n|col|public.poems.poem_id",
+        "e|col|public.poems.poem_id"
+      ],
+      "reads": [
+        "n|tbl|public.poems",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "poems",
+        "writing_id"
+      ],
+      "writes": [
+        "s|col|public.poems.writing_id",
+        "n|col|public.poems.writing_id",
+        "e|col|public.poems.writing_id"
+      ],
+      "reads": [
+        "n|tbl|public.poems",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "poems"
+      ],
+      "writes": [
+        "s|uq|public.poems.poems_slug_key",
+        "n|uq|public.poems.poems_slug_key",
+        "e|uq|public.poems.poems_slug_key",
+        "n|con|public.poems.poems_slug_key",
+        "n|rel|public.poems_slug_key"
+      ],
+      "reads": [
+        "n|tbl|public.poems",
+        "n|sch|public",
+        "n|col|public.poems.slug"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "poems"
+      ],
+      "writes": [
+        "s|fk|public.poems.poems_photo_id_fkey",
+        "n|fk|public.poems.poems_photo_id_fkey",
+        "e|fk|public.poems.poems_photo_id_fkey",
+        "n|con|public.poems.poems_photo_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.poems",
+        "n|sch|public",
+        "n|tbl|public.photos",
+        "n|sch|public",
+        "n|col|public.poems.photo_id",
+        "n|col|public.photos.id",
+        "e|uniqueness|public.photos.id"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "poems"
+      ],
+      "writes": [
+        "s|pol|public.poems.Enable read access for all users",
+        "n|pol|public.poems.Enable read access for all users",
+        "e|pol|public.poems.Enable read access for all users"
+      ],
+      "reads": [
+        "n|tbl|public.poems",
+        "n|sch|public",
+        "e|rls|public.poems"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "poems",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "poems",
+        "name": "title",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "poems",
+        "name": "slug",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "poems",
+        "name": "content",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "poems",
+        "name": "date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "poems",
+        "name": "modified_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "poems",
+        "name": "poems_photo_id_fkey",
+        "nameExplicit": true,
+        "columns": [
+          "photo_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "photos",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "CASCADE",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "poems",
+        "name": "poems_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "poems",
+        "name": "poems_slug_key",
+        "nameExplicit": true,
+        "columns": [
+          "slug"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "poems",
+        "name": "Enable read access for all users",
+        "as": "PERMISSIVE",
+        "for": "SELECT",
+        "roles": [
+          "public"
+        ],
+        "using": "true",
+        "withCheck": null,
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"writing\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"writing\",\"writing_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"poems\",\"poem_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"writing\",\"modified_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"poems\",\"writing_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"writing\",\"title\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"writing\",\"content\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"writing\",\"slug\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"writing\",\"date\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"poems\",\"poems_photo_id_fkey1\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"poems\",\"poems_writing_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"writing\",\"writing_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"poems\",\"poems_pkey1\"]"
+    },
+    {
+      "op": "drop",
+      "key": "uniques\u0000[\"public\",\"writing\",\"poems_slug_key\"]"
+    },
+    {
+      "op": "alter",
+      "key": "pks\u0000[\"public\",\"photos\",\"photos_pkey\"]",
+      "set": {
+        "nameExplicit": false
+      }
+    },
+    {
+      "op": "alter",
+      "key": "pks\u0000[\"public\",\"collections\",\"collections_pkey\"]",
+      "set": {
+        "nameExplicit": false
+      }
+    }
+  ]
+}

@@ -23,5 +23,5 @@
       "cache": true
     }
   },
-  "globalEnv": ["SUPABASE_*"]
+  "globalEnv": ["SUPABASE_*", "DATABASE_URL"]
 }
