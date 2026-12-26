@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, EB_Garamond } from "next/font/google";
 import {
   ColorSchemeScript,
@@ -27,9 +27,27 @@ const ebGaramond = EB_Garamond({
 
 export const dynamic = "force-dynamic";
 
+export const viewport: Viewport = {
+  themeColor: "#f5f5f5",
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
-  title: "Photo Portfolio Admin",
-  description: "Photo Portfolio Admin application",
+  title: "BW Admin",
+  description: "Admin app for Ben Wyatt's photography and poetry portfolio",
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
+  appleWebApp: {
+    capable: true,
+    title: "BW Admin",
+    statusBarStyle: "default",
+  },
 };
 
 export default function RootLayout({
