@@ -1,6 +1,7 @@
 import { getCollection } from "@portfolio/api";
 import { Collection, Photo } from "@portfolio/types";
 import HomePhotoGrid from "./_components/HomePhotoGrid";
+import { SiteHeader } from "./_components/SiteHeader";
 
 export const revalidate = 60; // Revalidate every minute
 
@@ -35,17 +36,7 @@ export default async function Home() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header>
-        <div className="border-b border-neutral-200 dark:border-neutral-800">
-          <h1 className="p-1 pb-0 text-4xl md:text-6xl">
-            Benjamin Wyatt
-            <span className="ml-1 text-2xl text-neutral-500 dark:text-neutral-400">
-              {" "}
-              Photography
-            </span>
-          </h1>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main className="flex w-full flex-1 flex-col items-center">
         <div className="w-full max-w-[1600px] p-2">
