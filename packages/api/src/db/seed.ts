@@ -105,7 +105,11 @@ const SAMPLE_PHOTOS = [
 ];
 
 async function ensureLocalBucketAndUpload() {
-  if (!SUPABASE_SERVICE_ROLE_KEY || !R2_ACCESS_KEY_ID || !R2_SECRET_ACCESS_KEY) {
+  if (
+    !SUPABASE_SERVICE_ROLE_KEY ||
+    !R2_ACCESS_KEY_ID ||
+    !R2_SECRET_ACCESS_KEY
+  ) {
     console.warn(
       "Skipping local storage upload (missing SUPABASE_SERVICE_ROLE_KEY or S3 credentials).",
     );
@@ -123,7 +127,9 @@ async function ensureLocalBucketAndUpload() {
       public: true,
     });
     if (error) {
-      throw new Error(`Failed to create bucket "${R2_BUCKET_NAME}": ${error.message}`);
+      throw new Error(
+        `Failed to create bucket "${R2_BUCKET_NAME}": ${error.message}`,
+      );
     }
     console.log(`Created public bucket: ${R2_BUCKET_NAME}`);
   }
@@ -172,12 +178,16 @@ async function ensureLocalBucketAndUpload() {
       }),
     );
   }
-  console.log(`Uploaded ${SAMPLE_PHOTOS.length} sample image pairs to ${R2_BUCKET_NAME}.`);
+  console.log(
+    `Uploaded ${SAMPLE_PHOTOS.length} sample image pairs to ${R2_BUCKET_NAME}.`,
+  );
 }
 
 async function ensureLocalAdminUser() {
   if (!SUPABASE_SERVICE_ROLE_KEY) {
-    console.warn("Skipping local admin user seed (missing SUPABASE_SERVICE_ROLE_KEY).");
+    console.warn(
+      "Skipping local admin user seed (missing SUPABASE_SERVICE_ROLE_KEY).",
+    );
     return;
   }
 
@@ -201,7 +211,9 @@ async function ensureLocalAdminUser() {
   if (error) {
     throw new Error(`Failed to create local admin user: ${error.message}`);
   }
-  console.log(`Created local admin user: ${LOCAL_ADMIN_EMAIL} / ${LOCAL_ADMIN_PASSWORD}`);
+  console.log(
+    `Created local admin user: ${LOCAL_ADMIN_EMAIL} / ${LOCAL_ADMIN_PASSWORD}`,
+  );
 }
 
 async function seed() {
@@ -243,10 +255,24 @@ async function seed() {
   // Seed collections idempotently
   const seedCollections = [
     {
+      slug: "home",
+      name: "home",
+      coverPhotoId: photoIdByKey.get("seed-misty-pines") ?? null,
+      order: 1,
+      photoKeys: [
+        "seed-misty-pines",
+        "seed-golden-coast",
+        "seed-cedar-trail",
+        "seed-rainy-street",
+        "seed-quiet-bridge",
+        "seed-late-tram",
+      ],
+    },
+    {
       slug: "pacific-northwest",
       name: "Pacific Northwest",
       coverPhotoId: photoIdByKey.get("seed-misty-pines") ?? null,
-      order: 1,
+      order: 2,
       photoKeys: ["seed-misty-pines", "seed-golden-coast", "seed-cedar-trail"],
     },
     {
