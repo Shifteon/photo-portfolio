@@ -23,5 +23,5 @@
       "cache": true
     }
   },
-  "globalEnv": ["SUPABASE_*", "DATABASE_URL"]
+  "globalEnv": ["SUPABASE_*", "NEXT_PUBLIC_SUPABASE_*", "DATABASE_URL", "ADMIN_USER_ID"]
 }

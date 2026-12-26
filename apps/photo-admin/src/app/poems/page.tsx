@@ -27,9 +27,9 @@ export default async function PoemsPage() {
     <Stack>
       <Group justify="space-between">
         <Title order={1}>Poems</Title>
-        <Button component={Link} href="/poems/create">
-          Create Poem
-        </Button>
+        <Link href="/poems/create">
+          <Button>Create Poem</Button>
+        </Link>
       </Group>
 
       {poems.length ? (
@@ -46,9 +46,9 @@ export default async function PoemsPage() {
             {poems.map((poem) => (
               <TableTr key={poem.id}>
                 <TableTd>
-                  <Anchor component={Link} href={`/poems/poem/${poem.slug}`}>
-                    {poem.title}
-                  </Anchor>
+                  <Link href={`/poems/poem/${poem.slug}`}>
+                    <Anchor component="span">{poem.title}</Anchor>
+                  </Link>
                 </TableTd>
                 <TableTd>
                   <Text c="dimmed" size="sm">
@@ -58,22 +58,16 @@ export default async function PoemsPage() {
                 <TableTd>{poem.date}</TableTd>
                 <TableTd>
                   <Group gap="xs">
-                    <Button
-                      component={Link}
-                      href={`/poems/poem/${poem.slug}`}
-                      variant="light"
-                      size="xs"
-                    >
-                      View
-                    </Button>
-                    <Button
-                      component={Link}
-                      href={`/poems/poem/${poem.slug}/edit`}
-                      variant="default"
-                      size="xs"
-                    >
-                      Edit
-                    </Button>
+                    <Link href={`/poems/poem/${poem.slug}`}>
+                      <Button variant="light" size="xs">
+                        View
+                      </Button>
+                    </Link>
+                    <Link href={`/poems/poem/${poem.slug}/edit`}>
+                      <Button variant="default" size="xs">
+                        Edit
+                      </Button>
+                    </Link>
                   </Group>
                 </TableTd>
               </TableTr>

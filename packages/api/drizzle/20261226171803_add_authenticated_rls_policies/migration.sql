@@ -1,0 +1,4 @@
+CREATE POLICY "Enable write access for authenticated users" ON "photos" AS PERMISSIVE FOR ALL TO "authenticated" USING (true) WITH CHECK (true);--> statement-breakpoint
+CREATE POLICY "Enable write access for authenticated users" ON "collections" AS PERMISSIVE FOR ALL TO "authenticated" USING (true) WITH CHECK (true);--> statement-breakpoint
+CREATE POLICY "Enable write access for authenticated users" ON "photo_collections" AS PERMISSIVE FOR ALL TO "authenticated" USING (true) WITH CHECK (true);--> statement-breakpoint
+CREATE POLICY "Enable write access for authenticated users" ON "poems" AS PERMISSIVE FOR ALL TO "authenticated" USING (true) WITH CHECK (true);

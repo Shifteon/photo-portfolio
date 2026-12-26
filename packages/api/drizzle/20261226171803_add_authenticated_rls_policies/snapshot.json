@@ -1,0 +1,153 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "3b5cdf0e-50a8-4d48-a96b-8a3ef2574ce0",
+  "prevIds": [
+    "5e5d01f6-1815-4f63-bf31-cbdb9665442e"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "photos"
+      ],
+      "writes": [
+        "s|pol|public.photos.Enable write access for authenticated users",
+        "n|pol|public.photos.Enable write access for authenticated users",
+        "e|pol|public.photos.Enable write access for authenticated users"
+      ],
+      "reads": [
+        "n|tbl|public.photos",
+        "n|sch|public",
+        "n|role|authenticated",
+        "e|rls|public.photos"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "collections"
+      ],
+      "writes": [
+        "s|pol|public.collections.Enable write access for authenticated users",
+        "n|pol|public.collections.Enable write access for authenticated users",
+        "e|pol|public.collections.Enable write access for authenticated users"
+      ],
+      "reads": [
+        "n|tbl|public.collections",
+        "n|sch|public",
+        "n|role|authenticated",
+        "e|rls|public.collections"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "photo_collections"
+      ],
+      "writes": [
+        "s|pol|public.photo_collections.Enable write access for authenticated users",
+        "n|pol|public.photo_collections.Enable write access for authenticated users",
+        "e|pol|public.photo_collections.Enable write access for authenticated users"
+      ],
+      "reads": [
+        "n|tbl|public.photo_collections",
+        "n|sch|public",
+        "n|role|authenticated",
+        "e|rls|public.photo_collections"
+      ]
+    },
+    {
+      "statementType": "create_policy",
+      "statementTarget": [
+        "table",
+        "public",
+        "poems"
+      ],
+      "writes": [
+        "s|pol|public.poems.Enable write access for authenticated users",
+        "n|pol|public.poems.Enable write access for authenticated users",
+        "e|pol|public.poems.Enable write access for authenticated users"
+      ],
+      "reads": [
+        "n|tbl|public.poems",
+        "n|sch|public",
+        "n|role|authenticated",
+        "e|rls|public.poems"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "photos",
+        "name": "Enable write access for authenticated users",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "authenticated"
+        ],
+        "using": "true",
+        "withCheck": "true",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "collections",
+        "name": "Enable write access for authenticated users",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "authenticated"
+        ],
+        "using": "true",
+        "withCheck": "true",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "photo_collections",
+        "name": "Enable write access for authenticated users",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "authenticated"
+        ],
+        "using": "true",
+        "withCheck": "true",
+        "entityType": "policies"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "poems",
+        "name": "Enable write access for authenticated users",
+        "as": "PERMISSIVE",
+        "for": "ALL",
+        "roles": [
+          "authenticated"
+        ],
+        "using": "true",
+        "withCheck": "true",
+        "entityType": "policies"
+      }
+    }
+  ]
+}

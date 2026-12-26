@@ -3,6 +3,7 @@
 import { CollectionFormSchema } from "@portfolio/types";
 import { createCollection as createCollectionApi } from "@portfolio/api";
 import { revalidatePath } from "next/cache";
+import { requireAdmin } from "@/lib/auth";
 import { z } from "zod";
 
 export type ActionState = {
@@ -17,6 +18,7 @@ export const createCollection = async (
   formData: FormData,
 ): Promise<ActionState> => {
   try {
+    await requireAdmin();
     const rawData = {
       name: formData.get("name"),
       slug: formData.get("slug"),

@@ -10,6 +10,7 @@ import {
 } from "@portfolio/types";
 import { insertPhoto, getPhoto, updatePhotoRecord } from "@portfolio/api";
 import { revalidatePath } from "next/cache";
+import { requireAdmin } from "@/lib/auth";
 import { processAndUploadImage } from "../services/photoService";
 import {
   convertStoragePathToFileName,
@@ -29,6 +30,7 @@ export const createPhoto = async (
   formData: FormData,
 ): Promise<ActionState> => {
   try {
+    await requireAdmin();
     const parsed = PhotoFormSchema.safeParse({
       title: formData.get("title"),
       file: formData.get("file"),
@@ -153,6 +155,7 @@ export const updatePhoto = async (
   formData: FormData,
 ): Promise<ActionState> => {
   try {
+    await requireAdmin();
     const parsed = PhotoUpdateFormSchema.safeParse({
       id: Number(formData.get("id")),
       title: formData.get("title"),

@@ -1,12 +1,17 @@
 "use client";
 
 import { NavigationRail, NavigationRailItem } from "@portfolio/ui";
-import { Home, Image, Library, BookText } from "lucide-react";
+import { Home, Image, Library, BookText, LogOut } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
+import { signOutAction } from "../actions/authActions";
 
 export function AdminSideNav() {
   const pathname = usePathname();
   const router = useRouter();
+
+  if (pathname === "/login") {
+    return null;
+  }
 
   return (
     <NavigationRail>
@@ -33,6 +38,12 @@ export function AdminSideNav() {
         label="Poems"
         active={pathname.startsWith("/poems")}
         onClick={() => router.push("/poems")}
+      />
+      <NavigationRailItem
+        icon={<LogOut />}
+        label="Sign Out"
+        active={false}
+        onClick={() => void signOutAction()}
       />
     </NavigationRail>
   );

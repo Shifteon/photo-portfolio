@@ -55,13 +55,9 @@ export default async function PoemPage({ params }: PoemPageProps) {
       <Group justify="space-between">
         <Title order={1}>{poem.title}</Title>
         <Group gap="xs">
-          <Button
-            component={Link}
-            href={`/poems/poem/${poem.slug}/edit`}
-            variant="default"
-          >
-            Edit
-          </Button>
+          <Link href={`/poems/poem/${poem.slug}/edit`}>
+            <Button variant="default">Edit</Button>
+          </Link>
           <DeletePoemButton poem={poem} />
         </Group>
       </Group>

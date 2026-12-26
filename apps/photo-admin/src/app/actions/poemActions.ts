@@ -10,11 +10,13 @@ import {
   UpdatePoemResponse,
 } from "@portfolio/api";
 import { revalidatePath } from "next/cache";
+import { requireAdmin } from "@/lib/auth";
 
 export const createPoemAction = async (
   createPoemRequest: CreatePoemRequest,
 ): Promise<CreatePoemResponse> => {
-  const result = await createPoem(createPoemRequest);
+  const user = await requireAdmin();
+  const result = await createPoem(user.id, createPoemRequest);
   if (result.success) {
     revalidatePath("/poems");
   }
@@ -26,7 +28,8 @@ export const updatePoemAction = async (
   updatePoemRequest: UpdatePoemRequest,
   previousSlug?: string,
 ): Promise<UpdatePoemResponse> => {
-  const result = await updatePoem(id, updatePoemRequest);
+  const user = await requireAdmin();
+  const result = await updatePoem(user.id, id, updatePoemRequest);
   if (result.success) {
     revalidatePath("/poems");
     revalidatePath(`/poems/poem/${result.poem.slug}`);
@@ -40,7 +43,8 @@ export const updatePoemAction = async (
 export const deletePoemAction = async (
   id: string,
 ): Promise<DeletePoemResponse> => {
-  const result = await deletePoem(id);
+  const user = await requireAdmin();
+  const result = await deletePoem(user.id, id);
   if (result.success) {
     revalidatePath("/poems");
   }

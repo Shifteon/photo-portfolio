@@ -4,7 +4,7 @@ import {
   UpdatePoemRequest,
 } from "@portfolio/types";
 import { desc, eq } from "drizzle-orm";
-import { getDb } from "../../db";
+import { getDb, withRls } from "../../db";
 import { poems } from "../../db/schema";
 
 interface PoemSuccessResponse {
@@ -31,20 +31,23 @@ export type DeletePoemResponse = {
 };
 
 export const createPoem = async (
+  userId: string,
   createPoemRequest: CreatePoemRequest,
 ): Promise<CreatePoemResponse> => {
   try {
-    const db = getDb();
-    const [poem] = await db
-      .insert(poems)
-      .values({
-        title: createPoemRequest.title,
-        slug: createPoemRequest.slug,
-        content: createPoemRequest.content,
-        date: createPoemRequest.date,
-        photoId: createPoemRequest.photoId ?? null,
-      })
-      .returning();
+    const poem = await withRls(userId, async (tx) => {
+      const [inserted] = await tx
+        .insert(poems)
+        .values({
+          title: createPoemRequest.title,
+          slug: createPoemRequest.slug,
+          content: createPoemRequest.content,
+          date: createPoemRequest.date,
+          photoId: createPoemRequest.photoId ?? null,
+        })
+        .returning();
+      return inserted;
+    });
 
     if (!poem) {
       return { success: false, error: "Failed to create poem" };
@@ -102,19 +105,22 @@ export const listPoems = async (): Promise<ListPoemResponse> => {
 };
 
 export const updatePoem = async (
+  userId: string,
   id: string,
   updatePoemRequest: UpdatePoemRequest,
 ): Promise<UpdatePoemResponse> => {
   try {
-    const db = getDb();
-    const [poem] = await db
-      .update(poems)
-      .set({
-        ...updatePoemRequest,
-        modifiedAt: new Date(),
-      })
-      .where(eq(poems.id, id))
-      .returning();
+    const poem = await withRls(userId, async (tx) => {
+      const [updated] = await tx
+        .update(poems)
+        .set({
+          ...updatePoemRequest,
+          modifiedAt: new Date(),
+        })
+        .where(eq(poems.id, id))
+        .returning();
+      return updated;
+    });
 
     if (!poem) {
       return { success: false, error: "Poem not found" };
@@ -127,13 +133,18 @@ export const updatePoem = async (
   }
 };
 
-export const deletePoem = async (id: string): Promise<DeletePoemResponse> => {
+export const deletePoem = async (
+  userId: string,
+  id: string,
+): Promise<DeletePoemResponse> => {
   try {
-    const db = getDb();
-    const [deleted] = await db
-      .delete(poems)
-      .where(eq(poems.id, id))
-      .returning({ id: poems.id });
+    const deleted = await withRls(userId, async (tx) => {
+      const [row] = await tx
+        .delete(poems)
+        .where(eq(poems.id, id))
+        .returning({ id: poems.id });
+      return row;
+    });
 
     return { success: Boolean(deleted) };
   } catch (error) {
