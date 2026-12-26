@@ -45,38 +45,53 @@ export function PhotoDialog({ open, onOpenChange, photo }: PhotoDialogProps) {
       opened={open}
       onClose={() => onOpenChange(false)}
       withCloseButton={false}
-      centered
-      size="95vw"
+      fullScreen
       padding={0}
       styles={{
+        inner: {
+          overflow: "hidden",
+        },
         content: {
           backgroundColor: "transparent",
           boxShadow: "none",
+          overflow: "hidden",
+          height: "100dvh",
+          maxHeight: "100dvh",
         },
         body: {
-          position: "relative",
-          width: "95vw",
-          height: "95vh",
+          width: "100%",
+          height: "100%",
+          overflow: "hidden",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          padding: 0,
         },
       }}
       overlayProps={{ backgroundOpacity: 0.7 }}
     >
       {photo ? (
         <div
-          className="relative flex h-full w-full cursor-pointer items-center justify-center"
+          className="flex h-full w-full cursor-pointer items-center justify-center p-4 md:p-8"
           onClick={() => onOpenChange(false)}
         >
-          <Image
-            src={photo.storagePath}
-            alt={photo.title}
-            fill
-            className="z-10 object-contain"
-            quality={100}
-          />
-          {showSpinner ? <Loader size="lg" color="gray" /> : null}
+          <div className="relative h-full w-full">
+            <Image
+              src={photo.storagePath}
+              alt={photo.title}
+              fill
+              className="z-10 object-contain"
+              sizes="100vw"
+              quality={100}
+            />
+          </div>
+          {showSpinner ? (
+            <Loader
+              size="lg"
+              color="gray"
+              className="pointer-events-none absolute"
+            />
+          ) : null}
         </div>
       ) : null}
     </Modal>
