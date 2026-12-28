@@ -5,6 +5,7 @@ import {
   MantineProvider,
   mantineHtmlProps,
 } from "@mantine/core";
+import { Analytics } from "@vercel/analytics/next";
 import { theme } from "@portfolio/ui";
 import "./globals.css";
 
@@ -54,6 +55,7 @@ export default function RootLayout({
         <MantineProvider theme={theme} defaultColorScheme="auto">
           <div className="root">{children}</div>
         </MantineProvider>
+        <Analytics />
       </body>
     </html>
   );
