@@ -13,7 +13,7 @@ export function CollectionCard({ collection }: CollectionCardProps) {
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-neutral-100 dark:bg-neutral-800">
         {collection.coverPhoto ? (
           <Image
-            src={collection.coverPhoto.storagePath}
+            src={collection.coverPhoto.thumbnailPath}
             alt={collection.name}
             fill
             className="object-cover"

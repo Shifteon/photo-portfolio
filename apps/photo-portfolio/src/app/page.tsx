@@ -6,7 +6,7 @@ import { SiteHeader } from "./_components/SiteHeader";
 import { HomePhotosPreview } from "./_components/HomePhotosPreview";
 import { formatPoemDate } from "./poetry/_utils/formatPoemDate";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 86400; // Rotate home preview photos daily
 
 const HOME_PHOTO_COUNT = 4;
 const HOME_POEM_COUNT = 3;

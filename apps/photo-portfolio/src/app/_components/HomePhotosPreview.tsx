@@ -36,6 +36,7 @@ export function HomePhotosPreview({ photos }: HomePhotosPreviewProps) {
               fill
               className="object-cover transition-opacity group-hover:opacity-90"
               sizes="(max-width: 1024px) 25vw, 240px"
+              quality={80}
             />
           </button>
         ))}
@@ -63,6 +64,7 @@ export function HomePhotosPreview({ photos }: HomePhotosPreviewProps) {
                   fill
                   className="object-cover"
                   sizes="82vw"
+                  quality={80}
                 />
               </button>
             </Carousel.Slide>

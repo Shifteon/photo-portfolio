@@ -7,6 +7,7 @@ interface PhotoGridItemProps {
   onClick?: (photo: Photo) => void;
   className?: string;
   sizes?: string;
+  useThumbnail?: boolean;
 }
 
 export function PhotoGridItem({
@@ -14,7 +15,8 @@ export function PhotoGridItem({
   selected,
   onClick,
   className = "",
-  sizes = "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw",
+  sizes = "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, (max-width: 1600px) 33vw, 520px",
+  useThumbnail = false,
 }: PhotoGridItemProps) {
   return (
     <div
@@ -29,12 +31,13 @@ export function PhotoGridItem({
         }`}
       >
         <Image
-          src={photo.storagePath}
+          src={useThumbnail ? photo.thumbnailPath : photo.storagePath}
           alt={photo.title}
           width={photo.width || 800} // fallback width if null
           height={photo.height || 600} // fallback height if null
           className="block h-auto w-full bg-gray-100 object-contain"
           sizes={sizes}
+          quality={80}
         />
       </div>
     </div>

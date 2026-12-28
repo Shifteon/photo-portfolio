@@ -63,6 +63,8 @@ const KodakGoldStrip = () => {
                 alt="Mt Si"
                 width={2560}
                 height={1697}
+                sizes="80px"
+                quality={80}
                 className="tranistion-all opacity-70 invert duration-700 ease-out group-hover:opacity-100 group-hover:invert-0"
               />
             </div>

@@ -10,6 +10,7 @@ interface InteractivePhotoGridProps {
   selectedIds?: number[];
   onSelectionChange?: (selectedIds: number[]) => void;
   limit?: number;
+  useThumbnail?: boolean;
 }
 
 export function InteractivePhotoGrid({
@@ -18,6 +19,7 @@ export function InteractivePhotoGrid({
   selectedIds,
   onSelectionChange,
   limit,
+  useThumbnail = false,
 }: InteractivePhotoGridProps) {
   const [internalSelectedIds, setInternalSelectedIds] = useState<number[]>([]);
 
@@ -50,6 +52,7 @@ export function InteractivePhotoGrid({
       targetColumns={targetColumns}
       selectedIds={currentSelectedIds}
       onPhotoClick={handlePhotoClick}
+      useThumbnail={useThumbnail}
     />
   );
 }

@@ -55,6 +55,7 @@ export function CollectionPhotoSelector({
               onSelectionChange={onSelectionChange}
               limit={limit}
               targetColumns={4}
+              useThumbnail
             />
           </div>
 

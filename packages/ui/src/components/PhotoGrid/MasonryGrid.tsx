@@ -7,6 +7,7 @@ interface MasonryGridProps {
   targetColumns?: number;
   selectedIds?: number[];
   onPhotoClick?: (photo: Photo) => void;
+  useThumbnail?: boolean;
 }
 
 export function MasonryGrid({
@@ -14,6 +15,7 @@ export function MasonryGrid({
   targetColumns = 3,
   selectedIds = [],
   onPhotoClick,
+  useThumbnail = false,
 }: MasonryGridProps) {
   const reorderedPhotos = sortPhotosForMasonry(photos, targetColumns);
 
@@ -38,6 +40,7 @@ export function MasonryGrid({
           photo={photo}
           selected={selectedIds.includes(photo.id)}
           onClick={onPhotoClick}
+          useThumbnail={useThumbnail}
         />
       ))}
     </div>

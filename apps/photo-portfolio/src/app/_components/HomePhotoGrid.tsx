@@ -82,7 +82,7 @@ export function PhotoDialog({ open, onOpenChange, photo }: PhotoDialogProps) {
               fill
               className="z-10 object-contain"
               sizes="100vw"
-              quality={100}
+              quality={80}
             />
           </div>
           {showSpinner ? (

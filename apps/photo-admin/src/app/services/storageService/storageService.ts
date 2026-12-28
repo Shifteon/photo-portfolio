@@ -45,6 +45,7 @@ export const uploadFile = async (
     Key: processedFileName,
     Body: file,
     ContentType: contentType,
+    CacheControl: "public, max-age=31536000, immutable",
   });
 
   try {

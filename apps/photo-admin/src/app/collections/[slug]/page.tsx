@@ -43,7 +43,7 @@ export default async function CollectionPage({
             <div className="flex">
               <p>Title: {collection.coverPhoto.title}</p>
               <Image
-                src={collection.coverPhoto?.storagePath}
+                src={collection.coverPhoto?.thumbnailPath}
                 alt={collection.coverPhoto.title}
                 width={collection.coverPhoto.width}
                 height={collection.coverPhoto.height}
@@ -57,7 +57,7 @@ export default async function CollectionPage({
       </div>
       <div>
         {collection.photos ? (
-          <PhotoGrid photos={collection.photos} />
+          <PhotoGrid photos={collection.photos} useThumbnail />
         ) : (
           <p>No photos yet</p>
         )}

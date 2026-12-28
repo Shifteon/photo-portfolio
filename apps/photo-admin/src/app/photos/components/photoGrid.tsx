@@ -44,6 +44,7 @@ export default function PhotoGrid({ photos }: PhotoGridProps) {
       ) : null}
       <InteractivePhotoGrid
         photos={photos}
+        useThumbnail
         onSelectionChange={(selectedPhotoIds) =>
           setSelectedPhotoIds(selectedPhotoIds)
         }
