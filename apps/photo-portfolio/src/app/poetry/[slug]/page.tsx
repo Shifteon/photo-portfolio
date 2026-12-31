@@ -79,7 +79,7 @@ export default async function PoemPage({ params }: PoemPageProps) {
         {previousPoem && nextPoem ? (
           <nav
             aria-label="Poem navigation"
-            className="mt-3 flex items-start justify-between gap-6 border-t border-neutral-200 pt-6 dark:border-neutral-800"
+            className="mt-3 flex items-start justify-between gap-6 border-t border-neutral-300 pt-6 dark:border-neutral-700"
           >
             <Link
               href={`/poetry/${previousPoem.slug}`}

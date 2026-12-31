@@ -10,7 +10,7 @@ export function SiteHeader() {
   const isPoetry = pathname.startsWith("/poetry");
 
   return (
-    <header className="w-full border-b border-neutral-200 dark:border-neutral-800">
+    <header className="w-full border-b border-neutral-300 dark:border-neutral-700">
       <div className="mx-auto flex max-w-6xl items-baseline justify-between px-5 py-4 md:px-8 md:py-5">
         <Link
           href="/"
@@ -25,8 +25,8 @@ export function SiteHeader() {
             aria-current={isPhotography ? "page" : undefined}
             className={`rounded-md px-2.5 py-1 transition-colors ${
               isPhotography
-                ? "bg-neutral-100 font-medium text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100"
-                : "text-neutral-500 hover:bg-neutral-50 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-900 dark:hover:text-neutral-100"
+                ? "bg-neutral-200 font-medium text-neutral-900 dark:bg-neutral-700 dark:text-neutral-100"
+                : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-700/50 dark:hover:text-neutral-100"
             }`}
           >
             Photography
@@ -36,8 +36,8 @@ export function SiteHeader() {
             aria-current={isPoetry ? "page" : undefined}
             className={`rounded-md px-2.5 py-1 transition-colors ${
               isPoetry
-                ? "bg-neutral-100 font-medium text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100"
-                : "text-neutral-500 hover:bg-neutral-50 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-900 dark:hover:text-neutral-100"
+                ? "bg-neutral-200 font-medium text-neutral-900 dark:bg-neutral-700 dark:text-neutral-100"
+                : "text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-700/50 dark:hover:text-neutral-100"
             }`}
           >
             Poetry

@@ -18,7 +18,7 @@ export function PoetryView({ poems }: PoetryViewProps) {
   return (
     <div>
       {/* Mode bar */}
-      <div className="flex items-center gap-5 border-b border-neutral-200 dark:border-neutral-800">
+      <div className="flex items-center gap-5 border-b border-neutral-300 dark:border-neutral-700">
         <button
           type="button"
           onClick={() => setMode("index")}
@@ -50,7 +50,7 @@ export function PoetryView({ poems }: PoetryViewProps) {
           {poems.map((poem) => (
             <li
               key={poem.id}
-              className="border-b border-neutral-200 dark:border-neutral-800"
+              className="border-b border-neutral-300 dark:border-neutral-700"
             >
               <Link
                 href={`/poetry/${poem.slug}`}
@@ -73,7 +73,7 @@ export function PoetryView({ poems }: PoetryViewProps) {
               key={poem.id}
               className={`py-12 md:py-16 ${
                 idx < poems.length - 1
-                  ? "border-b border-neutral-200 dark:border-neutral-800"
+                  ? "border-b border-neutral-300 dark:border-neutral-700"
                   : ""
               }`}
             >

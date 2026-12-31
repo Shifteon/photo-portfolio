@@ -28,7 +28,7 @@ export function HomePhotosPreview({ photos }: HomePhotosPreviewProps) {
             key={photo.id}
             type="button"
             onClick={() => handlePhotoClick(photo)}
-            className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-neutral-100 dark:bg-neutral-800"
+            className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden bg-neutral-200 dark:bg-neutral-700"
           >
             <Image
               src={photo.storagePath}
@@ -56,7 +56,7 @@ export function HomePhotosPreview({ photos }: HomePhotosPreviewProps) {
               <button
                 type="button"
                 onClick={() => handlePhotoClick(photo)}
-                className="relative block aspect-[4/3] w-full cursor-pointer overflow-hidden bg-neutral-100 dark:bg-neutral-800"
+                className="relative block aspect-[4/3] w-full cursor-pointer overflow-hidden bg-neutral-200 dark:bg-neutral-700"
               >
                 <Image
                   src={photo.storagePath}

@@ -70,11 +70,11 @@ export default async function Home() {
           )}
         </section>
 
-        <div className="my-10 border-t border-neutral-200 md:my-12 dark:border-neutral-800" />
+        <div className="my-10 border-t border-neutral-300 md:my-12 dark:border-neutral-700" />
 
         {/* Poetry section */}
         <section>
-          <div className="flex items-baseline justify-between border-b border-neutral-200 pb-3 dark:border-neutral-800">
+          <div className="flex items-baseline justify-between border-b border-neutral-300 pb-3 dark:border-neutral-700">
             <h2 className="text-xs font-normal text-neutral-600 dark:text-neutral-400">
               Poetry
             </h2>
@@ -92,7 +92,7 @@ export default async function Home() {
               {recentPoems.map((poem) => (
                 <li
                   key={poem.id}
-                  className="border-b border-neutral-200 dark:border-neutral-800"
+                  className="border-b border-neutral-300 dark:border-neutral-700"
                 >
                   <Link
                     href={`/poetry/${poem.slug}`}
